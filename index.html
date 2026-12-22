@@ -269,6 +269,7 @@
       mode: ["close", "friends", "acquaintance"].includes(gift.mode || params.get("mode")) ? (gift.mode || params.get("mode")) : "close",
       to: typeof gift.to === "string" ? gift.to : (params.get("to") || ""),
       from: typeof gift.from === "string" ? gift.from : (params.get("from") || ""),
+      giftId: typeof gift.id === "string" && gift.id ? gift.id : "",
       stages: Array.isArray(gift.stages) ? gift.stages : null,
       image: typeof gift.image === "string" && gift.image.startsWith("data:image/") ? gift.image : "",
       progress: 0, currentStop: 0
@@ -288,7 +289,11 @@
     let memoryLocked = false;
     let toastTimer;
 
-    function keyForProgress() { return `snowpost:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`; }
+    function keyForProgress() {
+      return state.giftId
+        ? `snowpost:gift:${state.giftId}`
+        : `snowpost:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`;
+    }
     function readProgress() {
       try { state.progress = Math.min(5, Math.max(0, Number(localStorage.getItem(keyForProgress())) || 0)); }
       catch { state.progress = 0; }

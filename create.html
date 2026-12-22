@@ -138,6 +138,9 @@
       bytes.forEach(byte => binary += String.fromCharCode(byte));
       return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
     }
+    function makeGiftId() {
+      return globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+    }
     function setImage(dataUrl) {
       attachedImage = dataUrl;
       imagePreview.src = dataUrl || "";
@@ -171,7 +174,7 @@
     document.getElementById("remove-photo").addEventListener("click", () => { imageInput.value = ""; setImage(""); });
     document.getElementById("load-copy").addEventListener("click", () => { fillSuggestedCopy(); status.textContent = "Đã nạp lại lời mẫu theo lựa chọn hiện tại."; });
     document.getElementById("make-link").addEventListener("click", () => {
-      const data = { v: 1, to: document.getElementById("to").value.trim(), from: document.getElementById("from").value.trim(), mode: modeInput.value, lang: langInput.value, stages: currentStages(), image: attachedImage };
+      const data = { v: 1, id: makeGiftId(), to: document.getElementById("to").value.trim(), from: document.getElementById("from").value.trim(), mode: modeInput.value, lang: langInput.value, stages: currentStages(), image: attachedImage };
       if (data.stages.some(pair => !pair[0] || !pair[1])) { status.textContent = "Mỗi chặng cần có cả tiêu đề và lời nhắn."; return; }
       const url = new URL("./index.html", location.href);
       url.hash = `gift=${encodeGift(data)}`;
