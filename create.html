@@ -102,15 +102,15 @@
         <label class="upload">Chọn ảnh<input id="photo" type="file" accept="image/*"></label>
         <button class="remove" id="remove-photo" type="button" hidden>Xoá ảnh</button>
       </div>
-      <p class="help" id="image-help">Ảnh sẽ được thu nhỏ và gói vào link thiệp. Chọn ảnh vừa phải để link dễ gửi qua tin nhắn.</p>
+      <p class="help" id="image-help">Ảnh sẽ được thu nhỏ còn tối đa 280 px rồi gói vào link. Nếu Messenger vẫn từ chối link, bạn có thể tạo link không ảnh và gửi ảnh riêng trong chat.</p>
     </section>
 
     <section class="panel" aria-labelledby="link-title">
       <div class="panel-head"><span class="step">04</span><h2 id="link-title">Tạo link để gửi</h2></div>
-      <div class="actions"><button class="primary" type="button" id="make-link">Tạo link thiệp</button></div>
+      <div class="actions"><button class="primary" type="button" id="make-link">Tạo link có ảnh</button><button class="secondary" type="button" id="make-text-link">Tạo link nhẹ không ảnh</button></div>
       <div class="output" style="margin-top:12px"><textarea id="gift-link" aria-label="Link thiệp" readonly placeholder="Link thiệp sẽ hiện ở đây"></textarea><button class="secondary" type="button" id="copy-button" disabled>Sao chép link</button></div>
       <p class="status" id="status" aria-live="polite"></p>
-      <p class="fineprint">Link chứa nội dung và ảnh bạn đã thêm để người nhận mở được thiệp ngay. Nếu bạn dùng ảnh riêng, chỉ gửi link cho người bạn muốn chia sẻ ảnh đó.</p>
+      <p class="fineprint">Link có ảnh sẽ dài hơn link không ảnh. Nếu dùng link nhẹ, bạn vẫn có thể gửi ảnh riêng trong Messenger, nhưng ảnh sẽ không xuất hiện bên trong thiệp.</p>
     </section>
   </main>
   <script src="./card-copy.js"></script>
@@ -146,7 +146,7 @@
       imagePreview.src = dataUrl || "";
       imagePreview.classList.toggle("show", Boolean(dataUrl));
       document.getElementById("remove-photo").hidden = !dataUrl;
-      document.getElementById("image-help").textContent = dataUrl ? `Ảnh đã sẵn sàng (${Math.ceil(dataUrl.length / 1024)} KB trong link).` : "Ảnh sẽ được thu nhỏ và gói vào link thiệp. Chọn ảnh vừa phải để link dễ gửi qua tin nhắn.";
+      document.getElementById("image-help").textContent = dataUrl ? `Ảnh đã thu nhỏ (${Math.ceil(dataUrl.length / 1024)} KB trước khi gói vào link).` : "Ảnh sẽ được thu nhỏ còn tối đa 280 px rồi gói vào link. Nếu Messenger vẫn từ chối link, bạn có thể tạo link không ảnh và gửi ảnh riêng trong chat.";
     }
     imageInput.addEventListener("change", () => {
       const file = imageInput.files?.[0];
@@ -156,14 +156,14 @@
       reader.onload = () => {
         const source = new Image();
         source.onload = () => {
-          const scale = Math.min(1, 640 / Math.max(source.naturalWidth, source.naturalHeight));
+          const scale = Math.min(1, 280 / Math.max(source.naturalWidth, source.naturalHeight));
           const canvas = document.createElement("canvas");
           canvas.width = Math.max(1, Math.round(source.naturalWidth * scale));
           canvas.height = Math.max(1, Math.round(source.naturalHeight * scale));
           const context = canvas.getContext("2d", { alpha: false });
           context.fillStyle = "#fff"; context.fillRect(0, 0, canvas.width, canvas.height);
           context.drawImage(source, 0, 0, canvas.width, canvas.height);
-          setImage(canvas.toDataURL("image/jpeg", 0.68));
+          setImage(canvas.toDataURL("image/jpeg", 0.45));
           status.textContent = "Đã thêm ảnh vào bản nháp thiệp.";
         };
         source.onerror = () => { status.textContent = "Không đọc được ảnh. Hãy thử một tệp ảnh khác."; };
@@ -173,16 +173,19 @@
     });
     document.getElementById("remove-photo").addEventListener("click", () => { imageInput.value = ""; setImage(""); });
     document.getElementById("load-copy").addEventListener("click", () => { fillSuggestedCopy(); status.textContent = "Đã nạp lại lời mẫu theo lựa chọn hiện tại."; });
-    document.getElementById("make-link").addEventListener("click", () => {
-      const data = { v: 1, id: makeGiftId(), to: document.getElementById("to").value.trim(), from: document.getElementById("from").value.trim(), mode: modeInput.value, lang: langInput.value, stages: currentStages(), image: attachedImage };
+    function createGiftLink(includeImage) {
+      const data = { v: 1, id: makeGiftId(), to: document.getElementById("to").value.trim(), from: document.getElementById("from").value.trim(), mode: modeInput.value, lang: langInput.value, stages: currentStages(), image: includeImage ? attachedImage : "" };
       if (data.stages.some(pair => !pair[0] || !pair[1])) { status.textContent = "Mỗi chặng cần có cả tiêu đề và lời nhắn."; return; }
       const url = new URL("./index.html", location.href);
       url.hash = `gift=${encodeGift(data)}`;
       document.getElementById("gift-link").value = url.toString();
       document.getElementById("copy-button").disabled = false;
-      const sizeKb = Math.ceil(url.toString().length / 1024);
-      status.textContent = sizeKb > 150 ? `Link đã tạo (${sizeKb} KB). Ảnh làm link khá dài; nếu ứng dụng chat từ chối, hãy xoá ảnh rồi tạo lại.` : `Link đã tạo (${sizeKb} KB). Người nhận sẽ mở thẳng trang thiệp.`;
-    });
+      const length = url.toString().length;
+      const sizeKb = Math.ceil(length / 1024);
+      status.textContent = `${includeImage && attachedImage ? "Link có ảnh" : "Link nhẹ không ảnh"} đã tạo (${sizeKb} KB).${length > 18000 ? " Link vẫn khá dài; hãy thử nút tạo link nhẹ không ảnh." : " Người nhận sẽ mở thẳng trang thiệp."}`;
+    }
+    document.getElementById("make-link").addEventListener("click", () => createGiftLink(true));
+    document.getElementById("make-text-link").addEventListener("click", () => createGiftLink(false));
     document.getElementById("copy-button").addEventListener("click", async () => {
       const link = document.getElementById("gift-link");
       try {

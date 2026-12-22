@@ -5,7 +5,7 @@ A mobile-first Christmas card journey built as a static site. The recipient foll
 ## Pages
 
 - `index.html` is the recipient experience. A personalized gift link opens directly to the card and its five interactive stops.
-- `create.html` is the sender studio. Set the recipient and sender names, choose a relationship tone and language, edit the title and message at every stop, optionally attach a photo, then create and copy the gift link.
+- `create.html` is the sender studio. Set the recipient and sender names, choose a relationship tone and language, edit the title and message at every stop, optionally attach a compacted photo, then create and copy the gift link. It can also create a text-only link as a fallback for chat apps that reject long URLs.
 - `card-copy.js` contains the suggested copy shared by both pages.
 
 Each generated card link has its own progress key. A new card starts with only the first stop open; visited stops remain saved when the recipient reopens that same link in the same browser. Existing personalized links also get an independent key based on their content.
