@@ -264,12 +264,24 @@
         gift = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(padded), char => char.charCodeAt(0))));
       }
     } catch { gift = {}; }
+    function stableGiftId(value) {
+      let first = 2166136261;
+      let second = 2246822519;
+      for (let i = 0; i < value.length; i++) {
+        const code = value.charCodeAt(i);
+        first = Math.imul(first ^ code, 16777619);
+        second = Math.imul(second ^ code, 3266489917);
+      }
+      return `legacy-${(first >>> 0).toString(36)}${(second >>> 0).toString(36)}`;
+    }
     const state = {
       lang: (gift.lang || params.get("lang")) === "en" ? "en" : "vi",
       mode: ["close", "friends", "acquaintance"].includes(gift.mode || params.get("mode")) ? (gift.mode || params.get("mode")) : "close",
       to: typeof gift.to === "string" ? gift.to : (params.get("to") || ""),
       from: typeof gift.from === "string" ? gift.from : (params.get("from") || ""),
-      giftId: typeof gift.id === "string" && gift.id ? gift.id : "",
+      giftId: typeof gift.id === "string" && gift.id
+        ? gift.id
+        : (location.hash.startsWith("#gift=") ? stableGiftId(location.hash.slice(6)) : ""),
       stages: Array.isArray(gift.stages) ? gift.stages : null,
       image: typeof gift.image === "string" && gift.image.startsWith("data:image/") ? gift.image : "",
       progress: 0, currentStop: 0
