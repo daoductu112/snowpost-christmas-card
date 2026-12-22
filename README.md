@@ -1,13 +1,17 @@
 # Snowpost
 
-A mobile-first Christmas card journey built as one static HTML page. The recipient follows a snowy village map through five stops: a welcome letter, a treat choice, a tiny matching game, a new-year wish, and a final greeting card. The copy has three tones (loved ones, friends, acquaintances), Vietnamese and English, and does not rely on personal photos.
+A mobile-first Christmas card journey built as a static site. The recipient follows a snowy village map through five stops: a welcome letter, a treat choice, a tiny matching game, a new-year wish, and a final greeting card. The card supports Vietnamese and English, three relationship tones, custom text, and an optional photo.
 
-## Preview
+## Pages
 
-Open `index.html` in a browser. No install, account, image upload, or backend is needed. The stops unlock one by one and progress is saved in the current browser.
+- `index.html` is the recipient experience. A personalized gift link opens directly to the card and its five interactive stops.
+- `create.html` is the sender studio. Set the recipient and sender names, choose a relationship tone and language, edit the title and message at every stop, optionally attach a photo, then create and copy the gift link.
+- `card-copy.js` contains the suggested copy shared by both pages.
 
-## Share online
+## Run locally
 
-Publish this folder as a static site before using the share button. GitHub Pages works with the included page; a public repository is required on GitHub Free. After publishing, fill in the names and tone, choose the language, and copy the personalized URL from the page.
+Open `create.html` in a browser to write a card. The generated link points to the local `index.html` until the site is published. Once published, create the recipient link on the published `/create.html` page so it points to the public site.
 
-When the page is opened as a local file, the share button explains that it needs to be published first. The share URL carries the selected language, tone, and names, but no private photos or notes.
+## Publish
+
+Publish this folder as a static site, for example with GitHub Pages. No account, backend, or image hosting service is needed. The recipient link stores its card text and optional compressed image in the URL fragment, so the recipient opens only the card page. Links that include photos can be longer than links with text only.

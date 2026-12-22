@@ -27,22 +27,12 @@
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 16px; letter-spacing: .02em; }
     .brand-seal { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #d2b875; border-radius: 50%; background: #fff8e4; color: var(--red); font-family: Georgia, serif; font-size: 19px; }
-    .language { display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.72); }
-    .language button { min-width: 40px; min-height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
-    .language button[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
     .intro { max-width: 700px; margin: 35px auto 23px; text-align: center; }
     .eyebrow { margin: 0; color: var(--red); font-size: 10px; font-weight: 850; letter-spacing: .19em; text-transform: uppercase; }
     h1 { margin: 11px 0 9px; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 49px); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
     h1 em { color: var(--red); font-weight: 400; }
     .intro-copy { max-width: 530px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .personalize { display: grid; grid-template-columns: 1fr 1fr 1.7fr; gap: 14px; align-items: end; margin: 22px auto 30px; padding: 15px; border: 1px solid #e3e1d6; border-radius: 17px; background: rgba(255,254,248,.86); box-shadow: 0 7px 20px rgba(55,70,55,.045); }
-    .field-label { display: block; margin: 0 0 7px; color: #77847b; font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
-    .name-input { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid #dfe4da; border-radius: 9px; outline: 0; background: #fffefa; color: var(--ink); font-size: 13px; }
-    .name-input:focus-visible, .mode-choice:focus-visible, .stop:focus-visible, .choice:focus-visible, .next-button:focus-visible, .share-button:focus-visible { outline: 3px solid rgba(185,79,67,.42); outline-offset: 3px; }
-    .mode-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .mode-choice { min-height: 42px; padding: 6px 8px; border: 1px solid #dfe4da; border-radius: 9px; background: white; color: #64766d; font-size: 11px; font-weight: 750; cursor: pointer; }
-    .mode-choice[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
-    .mode-note { min-height: 15px; margin: 6px 2px 0; color: #7d8980; font-size: 10px; line-height: 1.4; }
+    .stop:focus-visible, .choice:focus-visible, .next-button:focus-visible { outline: 3px solid rgba(185,79,67,.42); outline-offset: 3px; }
     .journey-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 4px 12px; }
     .journey-kicker { margin: 0 0 4px; color: var(--red); font-size: 10px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
     .journey-title { margin: 0; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-weight: 500; }
@@ -75,12 +65,8 @@
     .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: #bd5547; }
     .legend-dot.done { background: var(--green); }
     .legend-dot.locked { background: #aeb9b0; }
-    .share-area { display: flex; justify-content: center; margin: 25px 0 0; }
-    .share-button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 999px; background: var(--green-dark); color: white; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 7px 16px rgba(23,61,50,.17); }
-    .share-button.is-local { background: #859187; box-shadow: none; }
-    .share-button svg { width: 15px; height: 15px; }
-    .toast { min-height: 19px; margin: 7px auto 0; color: var(--green); font-size: 11px; text-align: center; }
     .footer { margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e3d9; color: #899187; font-size: 10px; text-align: center; }
+    .final-photo { display: block; width: min(100%, 360px); max-height: 360px; object-fit: cover; margin: 15px auto 0; border: 5px solid #fff; border-radius: 12px; box-shadow: 0 5px 20px rgba(30,55,43,.14); }
 
     .stage-dialog { width: min(540px, calc(100% - 22px)); max-height: min(740px, calc(100dvh - 24px)); padding: 0; overflow: auto; border: 1px solid rgba(255,255,255,.8); border-radius: 24px; background: #fffdf5; color: var(--ink); box-shadow: 0 26px 90px rgba(16,39,32,.3); }
     .stage-dialog::backdrop { background: rgba(17,42,34,.58); backdrop-filter: blur(5px); }
@@ -121,9 +107,6 @@
       .intro { margin: 28px auto 18px; }
       h1 { font-size: clamp(34px, 9vw, 43px); }
       .intro-copy { padding: 0 7px; font-size: 13px; }
-      .personalize { grid-template-columns: 1fr 1fr; gap: 11px 9px; margin: 17px auto 25px; padding: 12px; }
-      .mode-field { grid-column: 1 / -1; }
-      .mode-choice { min-height: 42px; font-size: 10px; }
       .journey-title { font-size: 22px; }
       .progress-box { min-width: 112px; }
       .progress-track { width: 112px; }
@@ -136,8 +119,6 @@
     }
     @media (max-width: 390px) {
       .page { width: calc(100% - 20px); }
-      .personalize { padding: 10px; }
-      .mode-choice { padding-inline: 4px; font-size: 9px; }
       .map-card { aspect-ratio: 700 / 880; }
       .stop { width: 75px; }
       .stop-orb { width: 43px; height: 43px; }
@@ -152,30 +133,12 @@
   <main class="page">
     <header class="topbar">
       <div class="brand"><span class="brand-seal" aria-hidden="true">✳</span><span data-copy="brand">Snowpost · thiệp từ xa</span></div>
-      <div class="language" id="language-switch" role="group" aria-label="Ngôn ngữ">
-        <button type="button" data-lang="vi" aria-pressed="true">VI</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
     </header>
 
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow" data-copy="eyebrow">một lời chúc đi qua mùa tuyết</p>
       <h1 id="page-title">Hành trình <em>Giáng sinh</em><br><span id="recipient-heading">dành cho bạn</span></h1>
       <p class="intro-copy" data-copy="introCopy">Đi theo con đường tuyết, ghé vài nơi nho nhỏ rồi mở món quà cuối cùng. Chuyến đi chỉ mất vài phút.</p>
-    </section>
-
-    <section class="personalize" aria-label="Personalize the card">
-      <label><span class="field-label" data-copy="toLabel">Gửi tới</span><input class="name-input" id="to-input" maxlength="32" autocomplete="off" placeholder="Tên người nhận"></label>
-      <label><span class="field-label" data-copy="fromLabel">Từ</span><input class="name-input" id="from-input" maxlength="32" autocomplete="off" placeholder="Tên của bạn"></label>
-      <div class="mode-field">
-        <span class="field-label" id="mode-label" data-copy="modeLabel">Chọn giọng điệu</span>
-        <div class="mode-list" role="group" aria-labelledby="mode-label">
-          <button class="mode-choice" type="button" data-mode="close" aria-pressed="true" data-copy="closeMode">Người thân</button>
-          <button class="mode-choice" type="button" data-mode="friends" aria-pressed="false" data-copy="friendsMode">Bạn bè</button>
-          <button class="mode-choice" type="button" data-mode="acquaintance" aria-pressed="false" data-copy="acquaintanceMode">Người quen</button>
-        </div>
-        <p class="mode-note" id="mode-note"></p>
-      </div>
     </section>
 
     <section aria-labelledby="journey-title">
@@ -226,8 +189,6 @@
         <div id="map-stops"></div>
       </div>
       <div class="map-legend" aria-hidden="true"><span class="legend-item"><i class="legend-dot"></i><span data-copy="legendCurrent">Chặng tiếp theo</span></span><span class="legend-item"><i class="legend-dot done"></i><span data-copy="legendDone">Đã ghé thăm</span></span><span class="legend-item"><i class="legend-dot locked"></i><span data-copy="legendLocked">Còn khoá</span></span></div>
-      <div class="share-area"><button class="share-button" id="share-button" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="share-label"></span></button></div>
-      <p class="toast" id="toast" aria-live="polite"></p>
     </section>
     <footer class="footer"><span data-copy="footer">Một tấm thiệp nhỏ, gửi đi thật xa.</span></footer>
   </main>
@@ -245,6 +206,7 @@
     </div>
   </dialog>
 
+  <script src="./card-copy.js"></script>
   <script>
     const ui = {
       vi: {
@@ -265,56 +227,7 @@
       }
     };
 
-    const stories = {
-      close: {
-        vi: [
-          ["Thư từ bưu điện mùa đông", "Có một lá thư nhỏ đang đợi {to}. Cảm ơn vì đã luôn làm những ngày bình thường của mình trở nên ấm áp hơn. Mình gửi bạn một chút bình yên, một chút tiếng cười và thật nhiều thương mến."],
-          ["Mời bạn một món ngọt", "Tiệm kẹo muốn gửi bạn một món ngọt cho những ngày se lạnh. Chọn món nghe hợp với tâm trạng hôm nay nhé."],
-          ["Tìm những cặp giống nhau", "Một trò nhỏ để sưởi ấm đôi tay. Lật các thẻ và tìm đủ ba cặp biểu tượng mùa đông để con đường sáng lên."],
-          ["Gửi một điều ước lên trời sao", "Chọn điều bạn mong sẽ có thật nhiều trong năm mới. Mình sẽ cùng giữ điều ước ấy trong lòng."],
-          ["Chúc mừng Giáng sinh, {to}", "Mong mùa lễ của bạn có những phút giây thật yên bình, những người thân yêu ở gần và nhiều điều nhỏ bé khiến bạn mỉm cười. Cảm ơn vì đã có mặt trong cuộc sống của mình."]
-        ],
-        en: [
-          ["A letter from the winter post office", "A little letter is waiting for {to}. Thank you for making ordinary days feel warmer. I am sending you a little peace, a little laughter, and a whole lot of love."],
-          ["A sweet treat for you", "The candy shop has a little treat for a chilly day. Pick the one that sounds right for your mood."],
-          ["Find the matching pairs", "A tiny game to warm your hands. Flip the cards and find all three winter pairs to light up the trail."],
-          ["Send a wish to the stars", "Choose what you hope the new year brings in abundance. I will keep that wish close, too."],
-          ["Merry Christmas, {to}", "May your holiday bring quiet happy moments, your favorite people nearby, and lots of little reasons to smile. Thank you for being part of my life."]
-        ]
-      },
-      friends: {
-        vi: [
-          ["Thư ưu tiên gửi bạn", "Tin vui: bạn được chọn nhận một lá thư Giáng sinh. Tin xấu: trong thư có thể có câu đùa hơi dở. Chúc những ngày cuối năm của bạn vui và ít việc lặt vặt hơn nhé!"],
-          ["Tiệm kẹo đang cần cố vấn", "Chọn món bạn sẽ lấy đầu tiên nếu được vào tiệm kẹo mùa đông. Quyết định này không ảnh hưởng tình bạn, nhưng mình sẽ ghi nhớ."],
-          ["Thử tài nhớ nhanh", "Lật thẻ tìm đủ ba cặp. Nếu thắng, bạn chính thức đủ tiêu chuẩn làm đội trưởng hội đi ăn vặt."],
-          ["Chọn buff cho năm mới", "Nếu năm mới có thể tặng bạn một nâng cấp, bạn sẽ chọn nhiều năng lượng, nhiều tiếng cười hay vận may bất ngờ?"],
-          ["Merry Christmas, {to}!", "Chúc bạn ăn ngon, ngủ đủ, gặp nhiều chuyện vui và không phải nghe câu “để sang năm tính” quá nhiều. Hẹn một buổi ăn uống đầu năm nhé!"]
-        ],
-        en: [
-          ["Priority mail for you", "Good news: you have been selected for a Christmas letter. Bad news: it may contain a questionable joke. Wishing you a fun end of year with fewer annoying errands!"],
-          ["The candy shop needs your advice", "Pick what you would grab first in a winter candy shop. This will not affect our friendship, but I will remember your choice."],
-          ["Test your quick memory", "Flip the cards and find all three pairs. If you win, you are officially qualified to lead our snack runs."],
-          ["Choose your new-year power-up", "If the new year could give you one upgrade, would you choose more energy, more laughs, or random good luck?"],
-          ["Merry Christmas, {to}!", "Hope you eat well, sleep enough, have lots of fun, and hear “let's deal with it next year” as little as possible. Let's get food early next year!"]
-        ]
-      },
-      acquaintance: {
-        vi: [
-          ["Lời chào từ bưu điện mùa đông", "Mình gửi bạn một lời chúc nhỏ giữa mùa lễ bận rộn. Chúc bạn những ngày cuối năm an lành, nhiều niềm vui và có thời gian nghỉ ngơi thật thoải mái."],
-          ["Một món ngọt ngày đông", "Mời bạn chọn một món ngọt tưởng tượng cho buổi chiều mùa đông. Mong món quà nhỏ này làm ngày của bạn vui hơn một chút."],
-          ["Một trò chơi nho nhỏ", "Thử ghép ba cặp biểu tượng mùa đông nhé. Một phút giải lao vui vẻ giữa những ngày cuối năm."],
-          ["Gửi lời chúc năm mới", "Chọn điều bạn mong chờ nhất trong năm tới: sức khoẻ, niềm vui hay những cơ hội mới."],
-          ["Chúc mừng Giáng sinh, {to}", "Chúc bạn một mùa Giáng sinh an lành và năm mới nhiều sức khoẻ, thuận lợi, niềm vui. Mong sẽ có dịp gặp lại bạn trong năm tới."]
-        ],
-        en: [
-          ["Greetings from the winter post office", "Sending you a small wish in the middle of a busy holiday season. May your year end peacefully, with plenty of joy and time to rest."],
-          ["A winter sweet", "Pick an imaginary treat for a winter afternoon. I hope this tiny surprise brightens your day a little."],
-          ["A little matching game", "Try to find three pairs of winter symbols. A cheerful minute away from the end-of-year rush."],
-          ["Send a new-year wish", "Choose what you are looking forward to most: good health, joy, or fresh opportunities."],
-          ["Merry Christmas, {to}", "Wishing you a peaceful Christmas season and a new year filled with good health, success, and joy. I hope our paths cross again next year."]
-        ]
-      }
-    };
+    const stories = window.SNOWPOST_STORIES;
 
     const stopIcons = ["✉", "🍬", "♧", "✧", "★"];
     const treats = {
@@ -343,14 +256,24 @@
     };
 
     const params = new URLSearchParams(location.search);
+    let gift = {};
+    try {
+      if (location.hash.startsWith("#gift=")) {
+        const encoded = location.hash.slice(6).replaceAll("-", "+").replaceAll("_", "/");
+        const padded = encoded + "=".repeat((4 - encoded.length % 4) % 4);
+        gift = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(padded), char => char.charCodeAt(0))));
+      }
+    } catch { gift = {}; }
     const state = {
-      lang: params.get("lang") === "en" ? "en" : "vi",
-      mode: ["close", "friends", "acquaintance"].includes(params.get("mode")) ? params.get("mode") : "close",
-      to: params.get("to") || "", from: params.get("from") || "", progress: 0, currentStop: 0
+      lang: (gift.lang || params.get("lang")) === "en" ? "en" : "vi",
+      mode: ["close", "friends", "acquaintance"].includes(gift.mode || params.get("mode")) ? (gift.mode || params.get("mode")) : "close",
+      to: typeof gift.to === "string" ? gift.to : (params.get("to") || ""),
+      from: typeof gift.from === "string" ? gift.from : (params.get("from") || ""),
+      stages: Array.isArray(gift.stages) ? gift.stages : null,
+      image: typeof gift.image === "string" && gift.image.startsWith("data:image/") ? gift.image : "",
+      progress: 0, currentStop: 0
     };
     const getText = key => ui[state.lang][key];
-    const toInput = document.getElementById("to-input");
-    const fromInput = document.getElementById("from-input");
     const stopRoot = document.getElementById("map-stops");
     const dialog = document.getElementById("stage-dialog");
     const stageHeading = document.getElementById("stage-heading");
@@ -382,19 +305,10 @@
     function updateHeader() {
       document.getElementById("recipient-heading").textContent = state.to.trim() ? (state.lang === "vi" ? `dành cho ${state.to.trim()}` : `for ${state.to.trim()}`) : (state.lang === "vi" ? "dành cho bạn" : "for you");
       document.documentElement.lang = state.lang;
-      toInput.value = state.to;
-      fromInput.value = state.from;
     }
     function applyLanguage() {
       document.querySelectorAll("[data-copy]").forEach(node => { node.textContent = getText(node.dataset.copy); });
-      document.querySelectorAll("[data-lang]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === state.lang)));
-      document.querySelectorAll("[data-mode]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode)));
-      toInput.placeholder = getText("toPlaceholder");
-      fromInput.placeholder = getText("fromPlaceholder");
-      document.getElementById("mode-note").textContent = getText("modeNote")[state.mode];
       updateProgressDisplay();
-      document.getElementById("share-label").textContent = location.protocol === "file:" ? getText("shareLocal") : getText("share");
-      document.getElementById("share-button").classList.toggle("is-local", location.protocol === "file:");
       document.getElementById("stage-close").setAttribute("aria-label", getText("close"));
       updateHeader();
       renderStops();
@@ -424,7 +338,7 @@
       if (!dialog.open) dialog.showModal();
     }
     function renderStage(index) {
-      const story = stories[state.mode][state.lang][index];
+      const story = Array.isArray(state.stages?.[index]) ? state.stages[index] : stories[state.mode][state.lang][index];
       document.getElementById("stage-meta").textContent = getText("step")(index + 1);
       document.getElementById("stage-counter").textContent = `${String(index + 1).padStart(2, "0")} / 05`;
       document.getElementById("stage-illustration").textContent = index === 2 ? "✧" : stopIcons[index];
@@ -511,28 +425,22 @@
       setNext(getText("continue"), false, () => advance(3));
     }
     function renderFinale() {
-      stageInteraction.innerHTML = `<div class="final-card"><div class="final-card-mark">❄ ✦ ❄</div><h3>${interpolate(stories[state.mode][state.lang][4][0])}</h3><p>${interpolate(stories[state.mode][state.lang][4][1])}</p><p class="final-signoff">${getText("fromPrefix")} ${senderName()} ✨</p></div><p class="final-hint">${getText("finalHint")}</p>`;
+      stageInteraction.innerHTML = `<div class="final-card"><div class="final-card-mark">❄ ✦ ❄</div><h3></h3><p class="final-message"></p><p class="final-signoff"></p></div><p class="final-hint">${getText("finalHint")}</p>`;
+      stageInteraction.querySelector("h3").textContent = interpolate((state.stages?.[4] || stories[state.mode][state.lang][4])[0]);
+      stageInteraction.querySelector(".final-message").textContent = interpolate((state.stages?.[4] || stories[state.mode][state.lang][4])[1]);
+      stageInteraction.querySelector(".final-signoff").textContent = `${getText("fromPrefix")} ${senderName()} ✨`;
+      if (state.image) {
+        const image = document.createElement("img");
+        image.className = "final-photo";
+        image.src = state.image;
+        image.alt = state.lang === "vi" ? "Ảnh đính kèm trong thiệp" : "Photo attached to the card";
+        stageInteraction.querySelector(".final-card").append(image);
+      }
       setNext(getText("finalClose"), true, () => dialog.close());
     }
     document.getElementById("stage-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-    document.querySelectorAll("[data-lang]").forEach(button => button.addEventListener("click", () => { state.lang = button.dataset.lang; applyLanguage(); }));
-    document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => { state.mode = button.dataset.mode; readProgress(); applyLanguage(); }));
-    toInput.addEventListener("input", () => { state.to = toInput.value; updateHeader(); });
-    toInput.addEventListener("change", () => { readProgress(); applyLanguage(); });
-    fromInput.addEventListener("input", () => { state.from = fromInput.value; });
-    document.getElementById("share-button").addEventListener("click", async () => {
-      if (location.protocol === "file:") {
-        toast.textContent = getText("localNotice");
-        clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.textContent = ""; }, 4200); return;
-      }
-      const url = new URL(location.href);
-      url.search = new URLSearchParams({ mode: state.mode, lang: state.lang, to: state.to.trim(), from: state.from.trim() }).toString();
-      try { await navigator.clipboard.writeText(url.toString()); toast.textContent = getText("copied"); }
-      catch { toast.textContent = getText("copyError"); }
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.textContent = ""; }, 3200);
-    });
-    toInput.value = state.to; fromInput.value = state.from; readProgress(); applyLanguage();
+    readProgress(); applyLanguage();
   </script>
 </body>
 </html>

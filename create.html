@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3e9">
+  <meta name="description" content="Tạo một tấm thiệp Snowpost riêng, sửa lời chúc và gửi bằng một đường link.">
+  <title>Tạo thiệp · Snowpost</title>
+  <style>
+    :root { --ink:#203b35; --muted:#6d7c75; --paper:#f6f4eb; --green:#28624d; --green-dark:#173d32; --red:#b94f43; --line:#d9e1d8; font-family:"Avenir Next",Avenir,ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color-scheme:light; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; min-height:100vh; color:var(--ink); background:radial-gradient(ellipse at 12% 2%,#e1eee8,transparent 30rem),var(--paper); }
+    button,input,select,textarea { font:inherit; }
+    .page { width:min(800px,calc(100% - 32px)); margin:0 auto; padding:21px 0 48px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--green-dark); font-family:Georgia,"Times New Roman",serif; font-size:16px; }
+    .seal { display:grid; width:35px; height:35px; place-items:center; border:1px solid #d2b875; border-radius:50%; background:#fff8e4; color:var(--red); font-size:19px; }
+    .back { color:var(--green); font-size:12px; font-weight:750; text-decoration:none; }
+    .intro { margin:34px 0 24px; }
+    .eyebrow { margin:0 0 8px; color:var(--red); font-size:10px; font-weight:850; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:0; color:var(--green-dark); font-family:Georgia,"Times New Roman",serif; font-size:clamp(32px,7vw,46px); font-weight:500; letter-spacing:-.04em; line-height:1.08; }
+    .lead { max-width:620px; margin:11px 0 0; color:var(--muted); font-size:14px; line-height:1.6; }
+    .panel { margin:14px 0; padding:19px; border:1px solid #e2e3d9; border-radius:18px; background:rgba(255,254,248,.9); box-shadow:0 8px 24px rgba(55,70,55,.045); }
+    .panel-head { display:flex; align-items:baseline; gap:10px; margin-bottom:15px; }
+    .step { color:var(--red); font-size:10px; font-weight:850; letter-spacing:.12em; }
+    h2 { margin:0; color:var(--green-dark); font-family:Georgia,"Times New Roman",serif; font-size:22px; font-weight:500; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .field { min-width:0; }
+    .field.full { grid-column:1/-1; }
+    label,.label { display:block; margin:0 0 6px; color:#62746a; font-size:11px; font-weight:800; }
+    input[type=text],select,textarea { width:100%; border:1px solid #dce3da; border-radius:10px; outline:0; background:#fffefa; color:var(--ink); }
+    input[type=text],select { min-height:43px; padding:0 11px; }
+    textarea { min-height:94px; padding:10px 11px; resize:vertical; font-size:13px; line-height:1.5; }
+    input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible { outline:3px solid rgba(185,79,67,.35); outline-offset:2px; }
+    .help { margin:6px 0 0; color:#839087; font-size:10px; line-height:1.45; }
+    .stage { padding:14px 0; border-top:1px solid #ebe9df; }
+    .stage:first-of-type { padding-top:0; border-top:0; }
+    .stage h3 { display:flex; align-items:center; gap:8px; margin:0 0 10px; color:#476b57; font-size:12px; font-weight:850; }
+    .stage h3 span { display:grid; width:24px; height:24px; place-items:center; border-radius:50%; background:#edf3e9; color:var(--green); font-size:11px; }
+    .stage-fields { display:grid; grid-template-columns:1fr 1.6fr; gap:10px; }
+    .image-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .image-preview { display:none; width:86px; height:86px; object-fit:cover; border:4px solid white; border-radius:12px; box-shadow:0 2px 10px #203b3520; }
+    .image-preview.show { display:block; }
+    .upload { display:inline-flex; min-height:42px; align-items:center; padding:0 13px; border:1px solid #d8e1d7; border-radius:10px; background:#fff; color:var(--green-dark); font-size:12px; font-weight:800; cursor:pointer; }
+    .upload input { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%); }
+    .remove { min-height:38px; padding:0 10px; border:0; background:transparent; color:#8d5349; font-size:11px; font-weight:750; cursor:pointer; }
+    .primary { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:0 19px; border:0; border-radius:999px; background:var(--green-dark); color:#fff; font-size:12px; font-weight:850; cursor:pointer; box-shadow:0 6px 15px #173d3225; }
+    .secondary { min-height:40px; padding:0 13px; border:1px solid #d7e0d8; border-radius:10px; background:#fff; color:var(--green); font-size:11px; font-weight:800; cursor:pointer; }
+    .actions { display:flex; gap:9px; flex-wrap:wrap; }
+    .output { display:grid; grid-template-columns:1fr auto; gap:9px; align-items:start; }
+    .output textarea { min-height:77px; overflow-wrap:anywhere; font-size:11px; }
+    #copy-button { margin-top:0; }
+    .status { min-height:18px; margin:9px 2px 0; color:var(--green); font-size:11px; line-height:1.5; }
+    .fineprint { margin:11px 0 0; color:#859087; font-size:10px; line-height:1.5; }
+    @media (max-width:600px) {
+      .page { width:calc(100% - 22px); padding-top:14px; }
+      .intro { margin:27px 2px 20px; }
+      .lead { font-size:13px; }
+      .panel { padding:15px 13px; border-radius:15px; }
+      .grid { gap:11px 9px; }
+      .stage-fields { grid-template-columns:1fr; gap:9px; }
+      .output { grid-template-columns:1fr; }
+      #copy-button { width:100%; }
+    }
+    @media (max-width:370px) { .grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="seal" aria-hidden="true">✳</span><span>Snowpost · tạo thiệp</span></div>
+      <a class="back" href="./index.html">Xem thiệp ↗</a>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">Góc của người gửi</p>
+      <h1>Tạo một tấm thiệp<br>mang dấu ấn của bạn</h1>
+      <p class="lead">Chọn cách xưng hô, sửa lời chúc ở từng chặng và gửi người nhận một link chỉ mở ra hành trình thiệp. Bạn có thể đính kèm một tấm ảnh ở phần thiệp cuối.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="people-title">
+      <div class="panel-head"><span class="step">01</span><h2 id="people-title">Người nhận và giọng điệu</h2></div>
+      <div class="grid">
+        <div class="field"><label for="to">Gửi tới</label><input id="to" type="text" maxlength="32" placeholder="Tên người nhận" autocomplete="off"></div>
+        <div class="field"><label for="from">Từ</label><input id="from" type="text" maxlength="32" placeholder="Tên của bạn" autocomplete="off"></div>
+        <div class="field"><label for="mode">Mối quan hệ</label><select id="mode"><option value="close">Người thân</option><option value="friends">Bạn bè</option><option value="acquaintance">Người quen</option></select></div>
+        <div class="field"><label for="lang">Ngôn ngữ thiệp</label><select id="lang"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div>
+      </div>
+      <p class="help">Chọn mẫu theo mối quan hệ trước, sau đó sửa từng câu bên dưới cho đúng ý bạn.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="words-title">
+      <div class="panel-head"><span class="step">02</span><h2 id="words-title">Lời nhắn qua năm chặng</h2></div>
+      <div id="stages"></div>
+      <div class="actions"><button class="secondary" type="button" id="load-copy">Nạp lại nội dung mẫu</button></div>
+      <p class="help">Bạn có thể dùng <code>{to}</code> và <code>{from}</code> để chèn tên người nhận hoặc người gửi vào câu.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="photo-title">
+      <div class="panel-head"><span class="step">03</span><h2 id="photo-title">Đính kèm ảnh (tuỳ chọn)</h2></div>
+      <div class="image-row">
+        <img class="image-preview" id="image-preview" alt="Xem trước ảnh sẽ nằm trong thiệp cuối">
+        <label class="upload">Chọn ảnh<input id="photo" type="file" accept="image/*"></label>
+        <button class="remove" id="remove-photo" type="button" hidden>Xoá ảnh</button>
+      </div>
+      <p class="help" id="image-help">Ảnh sẽ được thu nhỏ và gói vào link thiệp. Chọn ảnh vừa phải để link dễ gửi qua tin nhắn.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="link-title">
+      <div class="panel-head"><span class="step">04</span><h2 id="link-title">Tạo link để gửi</h2></div>
+      <div class="actions"><button class="primary" type="button" id="make-link">Tạo link thiệp</button></div>
+      <div class="output" style="margin-top:12px"><textarea id="gift-link" aria-label="Link thiệp" readonly placeholder="Link thiệp sẽ hiện ở đây"></textarea><button class="secondary" type="button" id="copy-button" disabled>Sao chép link</button></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <p class="fineprint">Link chứa nội dung và ảnh bạn đã thêm để người nhận mở được thiệp ngay. Nếu bạn dùng ảnh riêng, chỉ gửi link cho người bạn muốn chia sẻ ảnh đó.</p>
+    </section>
+  </main>
+  <script src="./card-copy.js"></script>
+  <script>
+    const stopNames = ["Bưu điện mùa đông", "Tiệm kẹo", "Rừng thông", "Trời sao", "Tấm thiệp cuối"];
+    const stagesRoot = document.getElementById("stages");
+    const modeInput = document.getElementById("mode");
+    const langInput = document.getElementById("lang");
+    const imageInput = document.getElementById("photo");
+    const imagePreview = document.getElementById("image-preview");
+    const status = document.getElementById("status");
+    let attachedImage = "";
+
+    function fillSuggestedCopy() {
+      const copy = window.SNOWPOST_STORIES[modeInput.value][langInput.value];
+      stagesRoot.innerHTML = copy.map((pair, i) => `<section class="stage"><h3><span>${i + 1}</span>${stopNames[i]}</h3><div class="stage-fields"><div class="field"><label for="title-${i}">Tiêu đề</label><textarea id="title-${i}" maxlength="110"></textarea></div><div class="field"><label for="body-${i}">Lời nhắn</label><textarea id="body-${i}" maxlength="700"></textarea></div></div></section>`).join("");
+      copy.forEach((pair, i) => { document.getElementById(`title-${i}`).value = pair[0]; document.getElementById(`body-${i}`).value = pair[1]; });
+    }
+    function currentStages() {
+      return [0, 1, 2, 3, 4].map(i => [document.getElementById(`title-${i}`).value.trim(), document.getElementById(`body-${i}`).value.trim()]);
+    }
+    function encodeGift(data) {
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      let binary = "";
+      bytes.forEach(byte => binary += String.fromCharCode(byte));
+      return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+    }
+    function setImage(dataUrl) {
+      attachedImage = dataUrl;
+      imagePreview.src = dataUrl || "";
+      imagePreview.classList.toggle("show", Boolean(dataUrl));
+      document.getElementById("remove-photo").hidden = !dataUrl;
+      document.getElementById("image-help").textContent = dataUrl ? `Ảnh đã sẵn sàng (${Math.ceil(dataUrl.length / 1024)} KB trong link).` : "Ảnh sẽ được thu nhỏ và gói vào link thiệp. Chọn ảnh vừa phải để link dễ gửi qua tin nhắn.";
+    }
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) { status.textContent = "Tệp này không phải ảnh. Hãy chọn một ảnh khác."; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const source = new Image();
+        source.onload = () => {
+          const scale = Math.min(1, 640 / Math.max(source.naturalWidth, source.naturalHeight));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(source.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(source.naturalHeight * scale));
+          const context = canvas.getContext("2d", { alpha: false });
+          context.fillStyle = "#fff"; context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(source, 0, 0, canvas.width, canvas.height);
+          setImage(canvas.toDataURL("image/jpeg", 0.68));
+          status.textContent = "Đã thêm ảnh vào bản nháp thiệp.";
+        };
+        source.onerror = () => { status.textContent = "Không đọc được ảnh. Hãy thử một tệp ảnh khác."; };
+        source.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("remove-photo").addEventListener("click", () => { imageInput.value = ""; setImage(""); });
+    document.getElementById("load-copy").addEventListener("click", () => { fillSuggestedCopy(); status.textContent = "Đã nạp lại lời mẫu theo lựa chọn hiện tại."; });
+    document.getElementById("make-link").addEventListener("click", () => {
+      const data = { v: 1, to: document.getElementById("to").value.trim(), from: document.getElementById("from").value.trim(), mode: modeInput.value, lang: langInput.value, stages: currentStages(), image: attachedImage };
+      if (data.stages.some(pair => !pair[0] || !pair[1])) { status.textContent = "Mỗi chặng cần có cả tiêu đề và lời nhắn."; return; }
+      const url = new URL("./index.html", location.href);
+      url.hash = `gift=${encodeGift(data)}`;
+      document.getElementById("gift-link").value = url.toString();
+      document.getElementById("copy-button").disabled = false;
+      const sizeKb = Math.ceil(url.toString().length / 1024);
+      status.textContent = sizeKb > 150 ? `Link đã tạo (${sizeKb} KB). Ảnh làm link khá dài; nếu ứng dụng chat từ chối, hãy xoá ảnh rồi tạo lại.` : `Link đã tạo (${sizeKb} KB). Người nhận sẽ mở thẳng trang thiệp.`;
+    });
+    document.getElementById("copy-button").addEventListener("click", async () => {
+      const link = document.getElementById("gift-link");
+      try {
+        await navigator.clipboard.writeText(link.value);
+        status.textContent = "Đã sao chép link. Bạn có thể gửi link này cho người nhận.";
+      } catch {
+        link.focus(); link.select();
+        status.textContent = "Link đã được chọn. Nhấn giữ hoặc dùng Sao chép để lấy link.";
+      }
+    });
+    fillSuggestedCopy();
+  </script>
+</body>
+</html>
