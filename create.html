@@ -71,7 +71,7 @@
   <main class="page">
     <header class="topbar">
       <div class="brand"><span class="seal" aria-hidden="true">✳</span><span>Snowpost · tạo thiệp</span></div>
-      <a class="back" href="./index.html">Xem thiệp ↗</a>
+      <a class="back" href="./gift-box.html">Xem bản hộp quà ↗</a>
     </header>
     <section class="intro">
       <p class="eyebrow">Góc của người gửi</p>
@@ -86,6 +86,7 @@
         <div class="field"><label for="from">Từ</label><input id="from" type="text" maxlength="32" placeholder="Tên của bạn" autocomplete="off"></div>
         <div class="field"><label for="mode">Mối quan hệ</label><select id="mode"><option value="close">Người thân</option><option value="friends">Bạn bè</option><option value="acquaintance">Người quen</option></select></div>
         <div class="field"><label for="lang">Ngôn ngữ thiệp</label><select id="lang"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div>
+        <div class="field full"><label for="experience">Trải nghiệm người nhận</label><select id="experience"><option value="box">Mở hộp quà 3D · bản mới</option><option value="classic">Ngôi làng tuyết · bản hiện tại</option></select><p class="help">Bản hiện tại vẫn được giữ nguyên; mỗi link thiệp sẽ mở theo kiểu bạn chọn.</p></div>
       </div>
       <p class="help">Chọn mẫu theo mối quan hệ trước, sau đó sửa từng câu bên dưới cho đúng ý bạn.</p>
     </section>
@@ -125,6 +126,7 @@
     const stagesRoot = document.getElementById("stages");
     const modeInput = document.getElementById("mode");
     const langInput = document.getElementById("lang");
+    const experienceInput = document.getElementById("experience");
     const imageInput = document.getElementById("photo");
     const hostedImageInput = document.getElementById("photo-url");
     const imagePreview = document.getElementById("image-preview");
@@ -335,7 +337,8 @@
       }
       const data = { v: 1, id: makeGiftId(), to: document.getElementById("to").value.trim(), from: document.getElementById("from").value.trim(), mode: modeInput.value, lang: langInput.value, stages: currentStages(), image: includeImage ? attachedImage : "" };
       if (data.stages.some(pair => !pair[0] || !pair[1])) { status.textContent = "Mỗi chặng cần có cả tiêu đề và lời nhắn."; return; }
-      const url = new URL("./index.html", location.href);
+      const recipientPage = experienceInput.value === "classic" ? "./index.html" : "./gift-box.html";
+      const url = new URL(recipientPage, location.href);
       url.hash = `gift=${encodeGift(data)}`;
       document.getElementById("gift-link").value = url.toString();
       document.getElementById("copy-button").disabled = false;
