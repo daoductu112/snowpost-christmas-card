@@ -417,13 +417,29 @@
     .memory-card::after { position: absolute; inset: 5px; border: 1px dashed rgba(154,119,62,.42); content: ""; pointer-events: none; }
     .memory-card.is-hidden { border-color: #e6d29c; background: linear-gradient(145deg, #477558, #285942); color: #ffedc3; }
     .memory-card.is-matched { background: #f4f4e8; }
-    .constellation-board { position: relative; width: min(100%, 320px); height: 148px; margin: 9px auto 0; border: 1px solid #e7dbbc; border-radius: 12px; background: radial-gradient(ellipse at 50% 42%, #fffdf4, #f4efdf); }
+    .connect-instructions { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 9px; margin: 15px auto 10px; }
+    .connect-instructions .mini-game-copy { margin: 0; color: #536b60; font-size: 12px; line-height: 1.55; }
+    .connect-sequence { display: inline-block; margin-top: 4px; color: #a34d42; font-size: 12px; font-weight: 850; letter-spacing: .04em; white-space: nowrap; }
+    .constellation-hint { min-height: 35px; padding: 0 11px; border: 1px solid #dec98e; border-radius: 999px; background: #fff8e5; color: #765d2c; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .constellation-hint:hover { background: #f5e7bd; }
+    .constellation-hint:disabled { opacity: .55; cursor: default; }
+    .constellation-board { position: relative; width: min(100%, 320px); aspect-ratio: 300 / 190; margin: 8px auto 0; overflow: hidden; border: 1px solid #b9c9c4; border-radius: 14px; background: radial-gradient(ellipse at 50% 46%, #456779, #2d4c5b 66%, #223e4b); box-shadow: inset 0 0 24px #112d3c75, 0 4px 12px #304c4a1f; }
+    .constellation-board::before { position: absolute; inset: 0; background-image: radial-gradient(circle at 14% 22%,#fff8d8 0 1px,transparent 2px),radial-gradient(circle at 84% 37%,#fff8d8 0 1px,transparent 2px),radial-gradient(circle at 25% 73%,#fff8d8 0 1px,transparent 2px),radial-gradient(circle at 72% 82%,#fff8d8 0 1px,transparent 2px); opacity: .7; content: ""; pointer-events: none; }
     .constellation-board svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .constellation-line { fill: none; stroke: #c6a556; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; stroke-dasharray: 5 5; }
-    .constellation-star { position: absolute; display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 1px solid #dbc98f; border-radius: 50%; background: #fffaf0; color: #b18b3f; font-size: 23px; box-shadow: 0 3px 8px #6b5c3420; transform: translate(-50%,-50%); cursor: pointer; transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+    .constellation-guide { fill: rgba(255,248,214,.035); stroke: #fff2c7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 7; opacity: .52; }
+    .constellation-line { fill: none; stroke: #ffe6a1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 5px #ffe8a4); transition: stroke-dashoffset .42s ease; }
+    .constellation-board.is-complete { background: radial-gradient(ellipse at 50% 42%, #887449, #3d5660 67%, #223e4b); }
+    .constellation-board.is-complete .constellation-guide { opacity: .14; }
+    .constellation-star { position: absolute; z-index: 2; display: grid; width: 48px; height: 48px; place-items: center; padding: 0; border: 1px solid #f3dfab; border-radius: 50%; background: radial-gradient(circle at 38% 32%,#fffdf1,#e9d9ae 72%); color: #a94f41; font-size: 23px; box-shadow: 0 3px 10px #102a3577, inset 0 1px #fff; transform: translate(-50%,-50%); cursor: pointer; transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+    .constellation-star::before { color: #b68a37; content: "✦"; text-shadow: 0 1px 2px #fff; }
+    .constellation-star::after { position: absolute; right: -4px; bottom: -4px; display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid #fff9e8; border-radius: 50%; background: #345d50; color: #fffaf0; content: attr(data-order); font-size: 10px; font-weight: 900; box-shadow: 0 2px 5px #172c3870; }
     .constellation-star:hover:not(:disabled) { transform: translate(-50%,-50%) scale(1.08); }
-    .constellation-star.is-lit { border-color: #c9a64f; background: #f4dfa1; color: #966c2a; box-shadow: 0 0 0 5px #e9d39c66, 0 3px 9px #6b5c3430; }
+    .constellation-star.is-lit { border-color: #fff5c7; background: radial-gradient(circle at 40% 35%,#fff9cf,#e5b95d 73%); box-shadow: 0 0 0 5px #f6dc8a35, 0 0 18px #ffecac, 0 3px 9px #142c3860; }
+    .constellation-star.is-next { animation: next-star-glow 1.25s ease-in-out infinite; }
+    .constellation-star.is-wrong { animation: star-wrong-shake .32s ease-in-out; border-color: #e98e7b; }
     .constellation-star:disabled { cursor: default; }
+    @keyframes next-star-glow { 50% { transform: translate(-50%,-50%) scale(1.14); box-shadow: 0 0 0 8px #fff0ad25, 0 0 20px #ffebaa; } }
+    @keyframes star-wrong-shake { 25% { transform: translate(calc(-50% - 4px),-50%); } 75% { transform: translate(calc(-50% + 4px),-50%); } }
     .wish-choices[hidden] { display: none; }
     .wish-choices { margin-top: 9px; }
     /* Slow paper-theatre reveal: the box lifts, the spread opens, then the letter rises. */
@@ -581,7 +597,7 @@
         modeNote: { close: "Ấm áp và tình cảm, không cần ảnh hay kỷ niệm riêng.", friends: "Vui vẻ, nhẹ nhàng; không cần phải quá thân.", acquaintance: "Lịch sự, thân thiện, hợp gửi đồng nghiệp hoặc người quen." }, modelLoading: "Đang chuẩn bị hộp quà 3D…", modelError: "Chạm để mở thiệp; mô hình 3D không tải được.",
         journeyKicker: "một câu chuyện được gói thành quà", journeyTitle: "Bưu điện mùa tuyết", mapStamp: "mở từng lớp một", legendCurrent: "Lớp đang mở", legendDone: "Đã mở", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp quà`,
         stops: ["Lá thư", "Món ngọt", "Trò chơi", "Điều ước", "Lời chúc cuối"], stopOpen: "Mở lớp", stopDone: "Đã mở", stopLocked: "Còn bọc", layerReady: "MỞ LỚP QUÀ", layerDone: "ĐÃ MỞ", layerLocked: "CÒN BỌC", boxClosedPrompt: "Chạm vào hộp quà để mở lá thư", boxSmallPrompt: ["", "Chạm hộp nhỏ để tìm món ngọt", "Chạm hộp quà tiếp theo để chơi", "Chạm hộp quà tiếp theo để chọn điều ước", "Chạm món quà cuối để đọc lời chúc"], boxOpenPrompt: "Lá thư đã hé mở — chạm vào thư để đọc", boxOpeningPrompt: "Thiệp pop-up đang từ từ mở…", boxFinishedPrompt: "Bạn đã mở hết quà — chúc bạn một mùa Giáng sinh ấm áp", boxClosedLabel: "Chạm vào hộp quà để mở lá thư", boxOpenedLabel: "Chạm vào lá thư bên trong hộp quà", smallBoxLabel: ["", "Chạm hộp nhỏ để tìm món ngọt", "Chạm hộp quà tiếp theo", "Chạm hộp quà tiếp theo", "Chạm món quà cuối cùng"], share: "Sao chép link thiệp", shareLocal: "Đăng trang để tạo link gửi", localNotice: "Đây là file đang mở trên máy bạn. Cần xuất bản trang thì người nhận mới mở được link.", copied: "Đã sao chép link cá nhân hoá!", copyError: "Không sao chép được link. Hãy thử lại trên trang đã xuất bản.", footer: "Một tấm thiệp nhỏ, gửi đi thật xa.", close: "Đóng lá thư", continue: "Mở hộp nhỏ bên trong", finish: "Mở thiệp cuối", finalClose: "Khép lại món quà",
-        step: n => `Lớp ${n} trên 5`, start: "Mở hộp nhỏ bên trong", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đang chờ.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", stampInstruction: "Lật các con tem mùa đông và tìm đủ ba cặp giống nhau.", starInstruction: "Nối ba ngôi sao theo thứ tự để gửi một điều ước lên trời.", starHint: n => `Hãy chạm vào ngôi sao thứ ${n}.`, starWrong: "Chòm sao này đang chờ theo thứ tự khác — thử ngôi sao sáng kế tiếp nhé.", starsComplete: "Chòm sao đã sáng lên. Chọn một điều ước để gửi đi.", starLabel: n => `Ngôi sao thứ ${n}`, finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
+        step: n => `Lớp ${n} trên 5`, start: "Mở hộp nhỏ bên trong", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đang chờ.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", stampInstruction: "Lật các con tem mùa đông và tìm đủ ba cặp giống nhau.", starInstruction: "Nối 5 đèn theo số để vẽ ngôi sao Giáng sinh. Chạm nhầm không mất lượt.", starHint: n => `Chạm vào đèn số ${n} đang nhấp nháy.`, starWrong: n => `Chưa đúng — đèn số ${n} đang nhấp nháy. Thử chạm vào đèn đó nhé.`, starsComplete: "Ngôi sao đã sáng lên! Chọn một điều ước để gửi đi.", showHint: "Gợi ý", starLabel: n => `Đèn số ${n}`, finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
       },
       en: {
         brand: "Snowpost · winter post office", eyebrow: "a little Christmas story", introCopy: "At the winter post office, a tiny pig courier is waiting with a gift for you. Tap the big gift box to begin unwrapping the story.",
@@ -589,7 +605,7 @@
         modeNote: { close: "Warm and heartfelt, with no photos or private memories needed.", friends: "Playful and easygoing; it works even when you are not very close.", acquaintance: "Polite and friendly, suitable for a colleague or acquaintance." }, modelLoading: "Preparing the 3D gift box…", modelError: "Tap to open the card; the 3D model could not load.",
         journeyKicker: "a little story, wrapped as a gift", journeyTitle: "The winter post office", mapStamp: "unwrap one layer at a time", legendCurrent: "Ready to open", legendDone: "Opened", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
         stops: ["A letter", "A sweet", "A tiny game", "A wish", "One last note"], stopOpen: "Open this", stopDone: "Opened", stopLocked: "Still wrapped", layerReady: "OPEN THIS LAYER", layerDone: "OPENED", layerLocked: "STILL WRAPPED", boxClosedPrompt: "Tap the gift box to open your letter", boxSmallPrompt: ["", "Tap the little box to find a sweet", "Tap the next gift to play a tiny game", "Tap the next gift to choose a wish", "Tap the last gift to read your note"], boxOpenPrompt: "The letter is waiting — tap it to read", boxOpeningPrompt: "Your pop-up card is unfolding…", boxFinishedPrompt: "You found every gift — wishing you a warm Christmas", boxClosedLabel: "Tap the gift box to open your letter", boxOpenedLabel: "Tap the letter inside the gift", smallBoxLabel: ["", "Tap the little box to find a sweet", "Tap the next gift", "Tap the next gift", "Tap the final little gift"], share: "Copy card link", shareLocal: "Publish page to make a link", localNotice: "This file is open only on your device. Publish the page so the recipient can open its link.", copied: "Personalized card link copied!", copyError: "Could not copy the link. Try again on the published page.", footer: "A little card, sent a long way.", close: "Close this note", continue: "Open the little box inside", finish: "Open the final card", finalClose: "Close the last gift",
-        step: n => `Layer ${n} of 5`, start: "Open the little box inside", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift is waiting.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", stampInstruction: "Turn over the winter postage stamps and find all three matching pairs.", starInstruction: "Connect three stars in order to send a wish into the night sky.", starHint: n => `Tap star ${n}.`, starWrong: "This constellation has another order — look for the next glowing star.", starsComplete: "The constellation is shining. Choose a wish to send.", starLabel: n => `Star ${n}`, finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
+        step: n => `Layer ${n} of 5`, start: "Open the little box inside", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift is waiting.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", stampInstruction: "Turn over the winter postage stamps and find all three matching pairs.", starInstruction: "Connect the 5 lights by number to draw a Christmas star. A wrong tap will not lose your turn.", starHint: n => `Tap the blinking light ${n}.`, starWrong: n => `Not quite — light ${n} is blinking. Tap that one to continue.`, starsComplete: "The star is shining! Choose a wish to send.", showHint: "Hint", starLabel: n => `Light ${n}`, finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
       }
     };
 
@@ -794,25 +810,50 @@
     function renderWishChoices() {
       let selected = -1;
       const options = wishes[state.lang];
-      const points = [[36, 100], [150, 24], [264, 100]];
-      stageInteraction.innerHTML = `<p class="mini-game-copy">${getText("starInstruction")}</p><div class="constellation-board"><svg viewBox="0 0 300 148" aria-hidden="true"><polyline class="constellation-line" id="constellation-line" points=""></polyline></svg>${points.map(([x, y], i) => `<button class="constellation-star" type="button" data-star="${i}" aria-label="${getText("starLabel")(i + 1)}" style="left:${x / 3}%;top:${y / 148 * 100}%">✦</button>`).join("")}</div><div class="choices wish-choices" id="wish-choices" hidden>${options.map((item, i) => `<button class="choice" type="button" data-wish="${i}" aria-pressed="false"><span class="choice-icon" aria-hidden="true">${item.icon}</span><span class="choice-name">${item.title}</span></button>`).join("")}</div>`;
+      const points = [[150, 34], [230, 140], [48, 62], [252, 62], [70, 140]];
+      stageInteraction.innerHTML = `<div class="connect-instructions"><p class="mini-game-copy">${getText("starInstruction")}<br><span class="connect-sequence" aria-hidden="true">1 → 2 → 3 → 4 → 5</span></p><button class="constellation-hint" id="constellation-hint" type="button">${getText("showHint")}</button></div><div class="constellation-board" id="constellation-board"><svg viewBox="0 0 300 190" aria-hidden="true"><path class="constellation-guide" d="M150 34 L230 140 L48 62 L252 62 L70 140 Z"></path><polyline class="constellation-line" id="constellation-line" pathLength="1" points=""></polyline></svg>${points.map(([x, y], i) => `<button class="constellation-star${i === 0 ? " is-next" : ""}" type="button" data-star="${i}" data-order="${i + 1}" aria-label="${getText("starLabel")(i + 1)}"${i === 0 ? ' aria-current="step"' : ""} style="left:${x / 3}%;top:${y / 190 * 100}%"></button>`).join("")}</div><div class="choices wish-choices" id="wish-choices" hidden>${options.map((item, i) => `<button class="choice" type="button" data-wish="${i}" aria-pressed="false"><span class="choice-icon" aria-hidden="true">${item.icon}</span><span class="choice-name">${item.title}</span></button>`).join("")}</div>`;
       let starsFound = 0;
       const stars = [...stageInteraction.querySelectorAll("[data-star]")];
       const line = stageInteraction.querySelector("#constellation-line");
+      const board = stageInteraction.querySelector("#constellation-board");
       const wishChoices = stageInteraction.querySelector("#wish-choices");
       setFeedback(getText("starHint")(1));
+      stageInteraction.querySelector("#constellation-hint").addEventListener("click", () => {
+        if (starsFound >= points.length) return;
+        const nextStar = stars[starsFound];
+        nextStar.classList.remove("is-next");
+        void nextStar.offsetWidth;
+        nextStar.classList.add("is-next");
+        setFeedback(getText("starHint")(starsFound + 1));
+      });
       stars.forEach(button => button.addEventListener("click", () => {
         if (Number(button.dataset.star) !== starsFound) {
-          setFeedback(getText("starWrong"));
+          button.classList.remove("is-wrong");
+          void button.offsetWidth;
+          button.classList.add("is-wrong");
+          setFeedback(getText("starWrong")(starsFound + 1));
           return;
         }
+        button.classList.remove("is-next");
+        button.removeAttribute("aria-current");
         button.classList.add("is-lit");
         button.setAttribute("aria-pressed", "true");
         button.disabled = true;
-        line.setAttribute("points", points.slice(0, starsFound + 1).map(([x, y]) => `${x},${y}`).join(" "));
         starsFound += 1;
-        if (starsFound < points.length) setFeedback(getText("starHint")(starsFound + 1));
+        const connectedPoints = points.slice(0, starsFound);
+        if (starsFound === points.length) connectedPoints.push(points[0]);
+        line.setAttribute("points", connectedPoints.map(([x, y]) => `${x},${y}`).join(" "));
+        line.style.strokeDashoffset = "1";
+        void line.getBoundingClientRect();
+        requestAnimationFrame(() => { line.style.strokeDashoffset = "0"; });
+        if (starsFound < points.length) {
+          stars[starsFound].classList.add("is-next");
+          stars[starsFound].setAttribute("aria-current", "step");
+          setFeedback(getText("starHint")(starsFound + 1));
+        }
         else {
+          board.classList.add("is-complete");
+          stageInteraction.querySelector("#constellation-hint").disabled = true;
           setFeedback(getText("starsComplete"));
           wishChoices.hidden = false;
         }

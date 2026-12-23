@@ -1,11 +1,11 @@
 # Snowpost
 
-A mobile-first Christmas card journey built as a static site. The recipient opens a nested gift in the winter post office picture-book scene: a letter, a treat choice, a postage-stamp matching game, a constellation wish, and a final greeting card. The card supports Vietnamese and English, three relationship tones, custom text, and an optional photo.
+A mobile-first Christmas card journey built as a static site. The recipient opens a nested gift in the winter post office picture-book scene: a letter, a treat choice, a postage-stamp matching game, a guided Christmas star puzzle, and a final greeting card. The card supports Vietnamese and English, three relationship tones, custom text, and an optional photo.
 
 ## Pages
 
 - `index.html` is the recipient experience. A personalized gift link opens directly to the card and its five interactive stops.
-- `gift-box-explosion.html` is the nested-gift recipient experience. A slow paper-theatre animation unfolds into a pop-up winter village, then each smaller gift leads into the sweet, stamp-matching game, constellation wish, and final note. Each layer stays hidden until the previous one is complete. The storybook post-office art, featuring a pig courier, is in `storybook-post-office.jpg` and `storybook-post-office-mobile.jpg`.
+- `gift-box-explosion.html` is the nested-gift recipient experience. A slow paper-theatre animation unfolds into a pop-up winter village, then each smaller gift leads into the sweet, stamp-matching game, five-point Christmas star connection game, and final note. The star game shows numbered lights, a pulsing next step, a hint button, and a gentle correction for wrong taps. Each layer stays hidden until the previous one is complete. The storybook post-office art, featuring a pig courier, is in `storybook-post-office.jpg` and `storybook-post-office-mobile.jpg`.
 - `gift-box-3d.html` is the previous 3D recipient experience. It uses an interactive GLB gift model with a separately animated lid, then fans five paper cards out above the box. Keep it available as another design option.
 - `gift-box.glb` is the CC0 Christmas gift model from [Grab3D](https://grab3d.com/models/props/gift-box/). Its lid, bow, and tag are a separate model node, so the page animates the real 3D lid opening.
 - `gift-box.html` is the previous paper-box experience. Keep it as a rollback option.
