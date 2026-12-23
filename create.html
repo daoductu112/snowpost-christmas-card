@@ -143,6 +143,7 @@
     let compressedPhotoBlob = null;
     let compressedPhotoName = "";
     let photoWorkId = 0;
+    let preparingRawUrl = false;
 
     function fillSuggestedCopy() {
       const copy = window.SNOWPOST_STORIES[modeInput.value][langInput.value];
@@ -234,7 +235,9 @@
       if (!compressedPhotoName) return;
       const rawUrl = `https://raw.githubusercontent.com/daoductu112/snowpost-christmas-card/main/${encodeURIComponent(compressedPhotoName)}`;
       hostedImageInput.value = rawUrl;
+      preparingRawUrl = true;
       hostedImageInput.dispatchEvent(new Event("input", { bubbles: true }));
+      preparingRawUrl = false;
       try {
         await navigator.clipboard.writeText(rawUrl);
         status.textContent = "Đã sao chép Raw URL và dán vào ô ảnh. Link sẽ hoạt động sau khi bạn upload file và commit trên GitHub.";
@@ -251,10 +254,45 @@
 
     hostedImageInput.addEventListener("input", () => {
       const value = hostedImageInput.value.trim();
-      if (!value) { if (attachedImageType === "hosted") setImage(""); return; }
+      if (!value) {
+        if (attachedImageType === "hosted") setImage("");
+        if (!preparingRawUrl) {
+          localPhotoFile = null;
+          compressedPhotoBlob = null;
+          compressedPhotoName = "";
+          downloadPhotoButton.disabled = true;
+          copyRawUrlButton.disabled = true;
+        }
+        return;
+      }
       let parsed;
-      try { parsed = new URL(value); } catch { setImage(""); status.textContent = "Hãy dán một link ảnh HTTPS hợp lệ."; return; }
-      if (parsed.protocol !== "https:") { setImage(""); status.textContent = "Link ảnh cần bắt đầu bằng https://"; return; }
+      try { parsed = new URL(value); } catch {
+        setImage("");
+        localPhotoFile = null;
+        compressedPhotoBlob = null;
+        compressedPhotoName = "";
+        downloadPhotoButton.disabled = true;
+        copyRawUrlButton.disabled = true;
+        status.textContent = "Hãy dán một link ảnh HTTPS hợp lệ.";
+        return;
+      }
+      if (parsed.protocol !== "https:") {
+        setImage("");
+        localPhotoFile = null;
+        compressedPhotoBlob = null;
+        compressedPhotoName = "";
+        downloadPhotoButton.disabled = true;
+        copyRawUrlButton.disabled = true;
+        status.textContent = "Link ảnh cần bắt đầu bằng https://";
+        return;
+      }
+      localPhotoFile = null;
+      compressedPhotoBlob = null;
+      downloadPhotoButton.disabled = true;
+      if (!preparingRawUrl) {
+        compressedPhotoName = "";
+        copyRawUrlButton.disabled = true;
+      }
       imageInput.value = "";
       setImage(parsed.toString(), "hosted");
       status.textContent = "Đã dùng link ảnh công khai cho thiệp.";
