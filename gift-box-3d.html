@@ -211,7 +211,7 @@
     .scene-snow { top: 5%; z-index: 1; width: 100%; font-size: 14px; letter-spacing: .78em; opacity: .68; text-shadow: 0 0 12px #fff4ce; }
     .gift-trigger { inset: 0; z-index: 5; width: auto; height: auto; transform: none; }
     .gift-trigger:hover:not(:disabled) { transform: none; }
-    .open-hint { position: absolute; bottom: 28px; left: 50%; display: flex; align-items: center; gap: 9px; padding: 12px 18px; border: 1px solid #f7dc9b; border-radius: 999px; background: linear-gradient(180deg,#fff7dc,#ecd08c); color: #44351d; font-size: 11px; font-weight: 850; letter-spacing: .04em; box-shadow: 0 7px 24px #0d2d2870, inset 0 1px #fff; transform: translateX(-50%); animation: hint-float 2.2s ease-in-out infinite; }
+    .open-hint { position: absolute; bottom: 28px; left: 50%; display: flex; align-items: center; gap: 9px; padding: 12px 18px; border: 1px solid #f7dc9b; border-radius: 999px; background: linear-gradient(180deg,#fff7dc,#ecd08c); color: #44351d; font-size: 11px; font-weight: 850; letter-spacing: .04em; white-space: nowrap; box-shadow: 0 7px 24px #0d2d2870, inset 0 1px #fff; transform: translateX(-50%); animation: hint-float 2.2s ease-in-out infinite; }
     .open-hint::before { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: #a9443e; color: #fff5d8; content: "✦"; font-size: 12px; }
     @keyframes hint-float { 50% { margin-bottom: 5px; box-shadow: 0 12px 28px #0d2d2870, inset 0 1px #fff; } }
     .gift-scene.is-open .gift-trigger { inset: auto; top: 64%; left: 50%; width: 1px; height: 1px; opacity: 0; pointer-events: none; transform: none; }
@@ -250,6 +250,7 @@
       .intro { margin: 23px auto 18px; }
       .journey-head { margin-bottom: 10px; }
       .journey-title { font-size: 22px; }
+      .journey-kicker { font-size: 9px; letter-spacing: .12em; }
       .gift-scene { height: min(610px, 70vh); min-height: 530px; border-radius: 22px; }
       .gift-layers { top: 11%; width: 100%; height: 225px; }
       .gift-layer { width: 106px; min-height: 151px; gap: 6px; padding: 11px 6px 8px; border-radius: 3px 3px 12px 12px; }
@@ -326,7 +327,7 @@
         brand: "Snowpost · thiệp từ xa", eyebrow: "một lời chúc được gói thành quà", introCopy: "Chạm vào chiếc nơ để mở hộp quà. Bên trong là năm lớp giấy, mỗi lớp giấu một điều nhỏ dành riêng cho bạn.",
         toLabel: "Gửi tới", fromLabel: "Từ", toPlaceholder: "Tên người nhận", fromPlaceholder: "Tên của bạn", modeLabel: "Chọn giọng điệu", closeMode: "Người thân", friendsMode: "Bạn bè", acquaintanceMode: "Người quen",
         modeNote: { close: "Ấm áp và tình cảm, không cần ảnh hay kỷ niệm riêng.", friends: "Vui vẻ, nhẹ nhàng; không cần phải quá thân.", acquaintance: "Lịch sự, thân thiện, hợp gửi đồng nghiệp hoặc người quen." }, modelLoading: "Đang chuẩn bị hộp quà 3D…", modelError: "Chạm để mở thiệp; mô hình 3D không tải được.",
-        journeyKicker: "một hộp quà, mở dần từng lớp", journeyTitle: "Năm lớp quà nhỏ", mapStamp: "mở ra từng điều bất ngờ", legendCurrent: "Lớp có thể mở", legendDone: "Đã bóc", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp`,
+        journeyKicker: "mở dần từng lớp", journeyTitle: "Năm lớp quà nhỏ", mapStamp: "mở ra từng điều bất ngờ", legendCurrent: "Lớp có thể mở", legendDone: "Đã bóc", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp`,
         stops: ["Lá thư", "Món ngọt", "Trò chơi", "Điều ước", "Lời chúc cuối"], stopOpen: "Bóc lớp", stopDone: "Đã mở", stopLocked: "Đang khoá", layerReady: "BÓC LỚP NÀY", layerDone: "ĐÃ MỞ", layerLocked: "CÒN BỌC", boxClosedPrompt: "Chạm vào chiếc nơ để mở hộp quà", boxOpenPrompt: "Chạm lớp sáng lên để bóc món quà tiếp theo", boxFinishedPrompt: "Năm lớp quà đã mở — lời chúc cuối cùng đang chờ bạn", boxClosedLabel: "Mở hộp quà", boxOpenedLabel: "Hộp quà đã mở", share: "Sao chép link thiệp", shareLocal: "Đăng trang để tạo link gửi", localNotice: "Đây là file đang mở trên máy bạn. Cần xuất bản trang thì người nhận mới mở được link.", copied: "Đã sao chép link cá nhân hoá!", copyError: "Không sao chép được link. Hãy thử lại trên trang đã xuất bản.", footer: "Một tấm thiệp nhỏ, gửi đi thật xa.", close: "Đóng lá thư", continue: "Bóc lớp tiếp theo", finish: "Mở thiệp cuối", finalClose: "Giữ lời chúc này",
         step: n => `Lớp ${n} trên 5`, start: "Mở lá thư", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đã mở.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
       },
@@ -334,7 +335,7 @@
         brand: "Snowpost · a little card from afar", eyebrow: "a little wish, wrapped with care", introCopy: "Tap the bow to open the gift. Inside are five layers of paper, each hiding a little surprise made just for you.",
         toLabel: "To", fromLabel: "From", toPlaceholder: "Recipient's name", fromPlaceholder: "Your name", modeLabel: "Choose the tone", closeMode: "Loved ones", friendsMode: "Friends", acquaintanceMode: "Acquaintances",
         modeNote: { close: "Warm and heartfelt, with no photos or private memories needed.", friends: "Playful and easygoing; it works even when you are not very close.", acquaintance: "Polite and friendly, suitable for a colleague or acquaintance." }, modelLoading: "Preparing the 3D gift box…", modelError: "Tap to open the card; the 3D model could not load.",
-        journeyKicker: "one gift, slowly unwrapped", journeyTitle: "Five little layers", mapStamp: "open one surprise at a time", legendCurrent: "Ready to unwrap", legendDone: "Unwrapped", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
+        journeyKicker: "one layer at a time", journeyTitle: "Five little layers", mapStamp: "open one surprise at a time", legendCurrent: "Ready to unwrap", legendDone: "Unwrapped", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
         stops: ["A letter", "A sweet", "A tiny game", "A wish", "One last note"], stopOpen: "Unwrap layer", stopDone: "Opened", stopLocked: "Still wrapped", layerReady: "UNWRAP THIS", layerDone: "OPENED", layerLocked: "STILL WRAPPED", boxClosedPrompt: "Tap the bow to open your gift", boxOpenPrompt: "Tap the glowing layer to unwrap your next surprise", boxFinishedPrompt: "All five layers are open — your final wish is waiting", boxClosedLabel: "Open the gift box", boxOpenedLabel: "Gift box opened", share: "Copy card link", shareLocal: "Publish page to make a link", localNotice: "This file is open only on your device. Publish the page so the recipient can open its link.", copied: "Personalized card link copied!", copyError: "Could not copy the link. Try again on the published page.", footer: "A little card, sent a long way.", close: "Close this note", continue: "Unwrap the next layer", finish: "Open the final card", finalClose: "Keep this little wish",
         step: n => `Layer ${n} of 5`, start: "Open the letter", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift layer is open.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
       }
@@ -710,7 +711,7 @@
           boxRoot.position.y = -.34 + .045 * e;
           if (lidPivot) {
             lidPivot.position.set(lidHome.x, lidHome.y, lidHome.z - .015 * e);
-            lidPivot.rotation.x = -1.18 * e;
+            lidPivot.rotation.x = -.72 * e;
             lidPivot.rotation.z = -.10 * e;
           }
         }
