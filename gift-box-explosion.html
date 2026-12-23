@@ -605,10 +605,14 @@
         : `snowpost:gift-box-explosion:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`;
     }
     function readProgress() {
+      if (!state.giftId && !state.to.trim()) { state.progress = 0; return; }
       try { state.progress = Math.min(5, Math.max(0, Number(localStorage.getItem(keyForProgress())) || 0)); }
       catch { state.progress = 0; }
     }
-    function saveProgress() { try { localStorage.setItem(keyForProgress(), String(state.progress)); } catch { /* storage may be unavailable */ } }
+    function saveProgress() {
+      if (!state.giftId && !state.to.trim()) return;
+      try { localStorage.setItem(keyForProgress(), String(state.progress)); } catch { /* storage may be unavailable */ }
+    }
     function updateProgressDisplay() {
       document.getElementById("progress-label").textContent = getText("progress")(state.progress);
       document.querySelector(".progress-track").setAttribute("aria-valuenow", String(state.progress));
