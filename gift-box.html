@@ -349,8 +349,8 @@
 
     function keyForProgress() {
       return state.giftId
-        ? `snowpost:gift:${state.giftId}`
-        : `snowpost:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`;
+        ? `snowpost:gift-box:${state.giftId}`
+        : `snowpost:gift-box:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`;
     }
     function readProgress() {
       try { state.progress = Math.min(5, Math.max(0, Number(localStorage.getItem(keyForProgress())) || 0)); }
