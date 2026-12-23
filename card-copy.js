@@ -1,18 +1,18 @@
 window.SNOWPOST_STORIES = {
       close: {
         vi: [
-          ["Thư từ bưu điện mùa đông", "Có một lá thư nhỏ đang đợi {to}. Mình gửi bạn một chút bình yên, một chút tiếng cười và thật nhiều thương mến."],
+          ["Thư từ bưu điện mùa đông", "Mình gửi bạn một chút bình yên, một chút tiếng cười và nhiều may mắn nhé. Hãy mở tới cuối nhé!"],
           ["Mời bạn một món ngọt", "Tiệm kẹo muốn gửi bạn một món ngọt cho những ngày se lạnh. Chọn món nghe hợp với tâm trạng hôm nay nhé. Nhưng mình xin phép ăn lẩu."],
           ["Tìm những cặp giống nhau", "Một trò nhỏ để sưởi ấm đôi tay. Lật các thẻ và tìm đủ ba cặp biểu tượng mùa đông để con đường sáng lên."],
           ["Gửi một điều ước lên trời sao", "Chọn điều bạn mong sẽ có thật nhiều trong năm mới. Mình sẽ cùng giữ điều ước ấy trong lòng."],
-          ["Chúc mừng Giáng sinh, {to}", "Mong mùa lễ của bạn có những phút giây thật yên bình, những người thân yêu ở gần và nhiều điều nhỏ bé khiến bạn mỉm cười. Cảm ơn vì đã có mặt trong cuộc sống của mình."]
+          ["Chúc mừng Giáng sinh, {to}", "Mong mùa lễ của bạn có những phút giây thật yên bình, những người thân yêu ở gần và nhiều điều nhỏ bé khiến bạn mỉm cười."]
         ],
         en: [
-          ["A letter from the winter post office", "A little letter is waiting for {to}. I am sending you a little peace, a little laughter, and a whole lot of love."],
+          ["A letter from the winter post office", "I'm sending you a little peace, some laughter, and lots of good luck. Keep going to the end!"],
           ["A sweet treat for you", "The candy shop has a little treat for a chilly day. Pick the one that sounds right for your mood."],
           ["Find the matching pairs", "A tiny game to warm your hands. Flip the cards and find all three winter pairs to light up the trail."],
           ["Send a wish to the stars", "Choose what you hope the new year brings in abundance. I will keep that wish close, too."],
-          ["Merry Christmas, {to}", "May your holiday bring quiet happy moments, your favorite people nearby, and lots of little reasons to smile. Thank you for being part of my life."]
+          ["Merry Christmas, {to}", "May your holiday bring quiet happy moments, your favorite people nearby, and lots of little reasons to smile."]
         ]
       },
       friends: {
