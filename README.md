@@ -5,7 +5,7 @@ A mobile-first Christmas card journey built as a static site. The recipient foll
 ## Pages
 
 - `index.html` is the recipient experience. A personalized gift link opens directly to the card and its five interactive stops.
-- `create.html` is the sender studio. Set the recipient and sender names, choose a relationship tone and language, edit the title and message at every stop, optionally attach a compacted photo, then create and copy the gift link. It can also create a text-only link as a fallback for chat apps that reject long URLs.
+- `create.html` is the sender studio. Set the recipient and sender names, choose a relationship tone and language, edit the title and message at every stop, then create and copy the gift link. Local photos are compacted and embedded in the URL, which can still be too long for Messenger. For a shorter photo link, paste an HTTPS URL to a publicly accessible image hosted elsewhere. The studio also creates text-only links as a fallback.
 - `card-copy.js` contains the suggested copy shared by both pages.
 
 Each generated card link has its own progress key. A new card starts with only the first stop open; visited stops remain saved when the recipient reopens that same link in the same browser. Existing personalized links also get an independent key based on their content.
@@ -16,4 +16,4 @@ Open `create.html` in a browser to write a card. The generated link points to th
 
 ## Publish
 
-Publish this folder as a static site, for example with GitHub Pages. No account, backend, or image hosting service is needed. The recipient link stores its card text, unique progress ID, and optional compressed image in the URL fragment, so the recipient opens only the card page. Links that include photos can be longer than links with text only.
+Publish this folder as a static site, for example with GitHub Pages. The recipient link stores its card text and unique progress ID in the URL fragment, so the recipient opens only the card page. A local photo is also embedded in that URL; using a hosted image URL keeps the card link shorter but requires an image hosting service.
