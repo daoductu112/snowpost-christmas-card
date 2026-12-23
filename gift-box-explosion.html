@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#234f3e">
-  <meta name="description" content="Mở bung hộp quà Giáng sinh năm lớp và khám phá những điều nhỏ bên trong.">
-  <title>Hộp quà bung cánh · Snowpost</title>
+  <meta name="description" content="Mở chiếc hộp quà Giáng sinh từng lớp một, từ lá thư đầu tiên đến lời chúc cuối.">
+  <title>Hộp quà lồng hộp · Snowpost</title>
   <style>
     :root {
       --ink: #203b35;
@@ -346,6 +346,45 @@
       .gift-layer { width: 70px; min-height: 82px; }
       .gift-layer-icon { width: 27px; height: 27px; }
     }
+    /* One package at a time: open the large gift, read the letter, then unwrap each smaller gift. */
+    .inner-item { position: absolute; top: 50%; left: 50%; z-index: 6; display: grid; width: clamp(126px, 34vw, 174px); min-height: clamp(158px, 40vw, 204px); place-items: center; gap: 7px; padding: 15px 12px 13px; border: 1px solid #d8c28b; border-radius: 4px 4px 15px 15px; background: linear-gradient(145deg,#fffef8,#f5ebd4); color: #244739; box-shadow: 0 20px 36px #09261f88, inset 0 1px #fff; opacity: 0; visibility: hidden; transform: translate(-50%,-36%) scale(.42) rotate(-10deg); transition: opacity .32s ease .25s, transform .7s cubic-bezier(.16,.76,.2,1) .18s, visibility .01s linear .92s; cursor: pointer; }
+    .gift-scene.is-open[data-progress="0"] .inner-item { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%,-50%) scale(1) rotate(-2deg); transition-delay: .34s,.22s,0s; }
+    .inner-item:focus-visible { outline: 3px solid #ffdc82; outline-offset: 5px; }
+    .letter-art { display: grid; width: 100%; min-height: 100%; place-items: center; gap: 7px; border: 1px solid rgba(185,151,77,.38); background: repeating-linear-gradient(180deg,transparent 0 22px,rgba(175,148,89,.1) 23px,transparent 24px); }
+    .letter-art::before { width: 47px; height: 47px; border: 1px solid #ddc88d; border-radius: 50%; background: radial-gradient(circle at 36% 30%,#fffce9,#ead7a8); color: #a84841; content: "✉"; font-size: 22px; line-height: 45px; text-align: center; box-shadow: 0 4px 10px #705a3033; }
+    .letter-art strong { color: #325442; font-family: Georgia,"Times New Roman",serif; font-size: 12px; letter-spacing: .1em; }
+    .letter-art small { color: #9b493e; font-size: 8px; font-weight: 850; letter-spacing: .1em; }
+    .package-finished { position: absolute; top: 50%; left: 50%; z-index: 6; display: grid; width: 150px; height: 150px; place-items: center; border: 1px solid #efd58c; border-radius: 50%; background: radial-gradient(circle,#fff5d8,#e9cf8d 62%,#bd5547 64%); color: #fff9e8; font-size: 39px; text-shadow: 0 3px 8px #4b292d88; box-shadow: 0 14px 30px #09261f77; opacity: 0; visibility: hidden; transform: translate(-50%,-42%) scale(.65); transition: opacity .4s, transform .55s cubic-bezier(.2,.8,.2,1), visibility .01s linear .5s; }
+    .gift-scene.is-finished .package-finished { opacity: 1; visibility: visible; transform: translate(-50%,-50%) scale(1); transition-delay: .1s,0s,0s; }
+    .gift-scene.is-finished .closed-gift { opacity: 0; transform: translate(-50%,-50%) scale(.42) rotateZ(15deg) rotateX(25deg); }
+    .gift-scene[data-progress="1"] .closed-gift { transform: translate(-50%,-50%) scale(.78); }
+    .gift-scene[data-progress="2"] .closed-gift { transform: translate(-50%,-50%) scale(.68); }
+    .gift-scene[data-progress="3"] .closed-gift { transform: translate(-50%,-50%) scale(.58); }
+    .gift-scene[data-progress="4"] .closed-gift { transform: translate(-50%,-50%) scale(.49); }
+    .gift-scene.is-opening .closed-top { transform: rotateX(194deg) translateY(-10px); }
+    .gift-scene.is-opening .closed-bow { opacity: 0; transform: translateX(-50%) translateZ(98px) translateY(-45px) rotate(24deg); }
+    .gift-scene.is-opening .closed-gift { opacity: 1; }
+    .closed-top { transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+    .closed-bow { transition: opacity .28s ease .14s, transform .5s cubic-bezier(.2,.8,.2,1); }
+    .gift-trigger { transition: opacity .2s; }
+    .gift-scene.is-open .gift-trigger { display: none; }
+    .open-hint { bottom: 43px; }
+    .gift-scene.is-open .open-hint { display: none; }
+    .gift-scene.is-opening[data-progress="1"] .closed-gift { transform: translate(-50%,-50%) scale(.78); }
+    .gift-scene.is-opening[data-progress="2"] .closed-gift { transform: translate(-50%,-50%) scale(.68); }
+    .gift-scene.is-opening[data-progress="3"] .closed-gift { transform: translate(-50%,-50%) scale(.58); }
+    .gift-scene.is-opening[data-progress="4"] .closed-gift { transform: translate(-50%,-50%) scale(.49); }
+    #map-stops, .map-legend { display: none; }
+    .package-finished { pointer-events: none; }
+    .inner-item[hidden] { display: none; }
+    @media (max-width: 620px) {
+      .inner-item { min-height: 158px; }
+      .package-finished { width: 122px; height: 122px; }
+      .gift-scene[data-progress="1"] .closed-gift { transform: translate(-50%,-50%) scale(.75); }
+      .gift-scene[data-progress="2"] .closed-gift { transform: translate(-50%,-50%) scale(.64); }
+      .gift-scene[data-progress="3"] .closed-gift { transform: translate(-50%,-50%) scale(.54); }
+      .gift-scene[data-progress="4"] .closed-gift { transform: translate(-50%,-50%) scale(.46); }
+    }
   </style>
 </head>
 <body>
@@ -357,7 +396,7 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow" data-copy="eyebrow">một lời chúc đi qua mùa tuyết</p>
       <h1 id="page-title">Một món quà <em>Giáng sinh</em><br><span id="recipient-heading">dành cho bạn</span></h1>
-      <p class="intro-copy" data-copy="introCopy">Chạm vào chiếc nơ để bung mở hộp quà. Bốn cánh giấy xoè ra quanh năm món quà nhỏ.</p>
+      <p class="intro-copy" data-copy="introCopy">Tháo nơ để đọc lá thư. Đọc xong, bạn sẽ tìm thấy một chiếc hộp nhỏ bên trong.</p>
     </section>
 
     <section aria-labelledby="journey-title">
@@ -378,19 +417,21 @@
           </div>
           <div class="closed-gift">
             <div class="closed-cube">
-              <div class="closed-front"><b>SNOWPOST</b><i class="closed-ribbon-v"></i><i class="closed-ribbon-h"></i></div>
+              <div class="closed-front"><b id="box-mark">SNOWPOST</b><i class="closed-ribbon-v"></i><i class="closed-ribbon-h"></i></div>
               <div class="closed-side"></div>
               <div class="closed-top"><span class="closed-bow"><i class="closed-knot"></i></span></div>
             </div>
           </div>
         </div>
-        <div class="gift-layers" id="map-stops" aria-label="Các lớp trong hộp quà"></div>
-        <button class="gift-trigger" id="gift-trigger" type="button" aria-label="Mở hộp quà" aria-expanded="false">
-          <span class="open-hint" data-open-hint>Chạm để mở món quà</span>
+        <button class="inner-item" id="inner-item" type="button" aria-label="Mở lá thư bên trong hộp quà" hidden>
+          <span class="letter-art" aria-hidden="true"><strong>THÂN GỬI</strong><small>CHẠM ĐỂ ĐỌC</small></span>
         </button>
-        <p class="box-prompt" id="box-prompt" aria-live="polite">Chạm vào nơ để mở hộp quà</p>
+        <div class="package-finished" aria-hidden="true">✦</div>
+        <button class="gift-trigger" id="gift-trigger" type="button" aria-label="Tháo nơ để mở hộp quà" aria-expanded="false">
+          <span class="open-hint" data-open-hint>Tháo nơ để mở hộp quà</span>
+        </button>
+        <p class="box-prompt" id="box-prompt" aria-live="polite">Tháo nơ để lấy lá thư</p>
       </div>
-      <div class="map-legend" aria-hidden="true"><span class="legend-item"><i class="legend-dot"></i><span data-copy="legendCurrent">Lớp có thể mở</span></span><span class="legend-item"><i class="legend-dot done"></i><span data-copy="legendDone">Đã bóc</span></span><span class="legend-item"><i class="legend-dot locked"></i><span data-copy="legendLocked">Còn bọc</span></span></div>
     </section>
     <footer class="footer"><span data-copy="footer">Một tấm thiệp nhỏ, gửi đi thật xa.</span></footer>
   </main>
@@ -412,20 +453,20 @@
   <script>
     const ui = {
       vi: {
-        brand: "Snowpost · thiệp từ xa", eyebrow: "một lời chúc được gói thành quà", introCopy: "Chạm vào chiếc nơ để bung mở hộp quà. Bốn cánh giấy xoè ra quanh năm món quà nhỏ.",
+        brand: "Snowpost · thiệp từ xa", eyebrow: "một lời chúc được gói thành quà", introCopy: "Tháo nơ để đọc lá thư. Đọc xong, bạn sẽ tìm thấy một chiếc hộp nhỏ bên trong.",
         toLabel: "Gửi tới", fromLabel: "Từ", toPlaceholder: "Tên người nhận", fromPlaceholder: "Tên của bạn", modeLabel: "Chọn giọng điệu", closeMode: "Người thân", friendsMode: "Bạn bè", acquaintanceMode: "Người quen",
         modeNote: { close: "Ấm áp và tình cảm, không cần ảnh hay kỷ niệm riêng.", friends: "Vui vẻ, nhẹ nhàng; không cần phải quá thân.", acquaintance: "Lịch sự, thân thiện, hợp gửi đồng nghiệp hoặc người quen." }, modelLoading: "Đang chuẩn bị hộp quà 3D…", modelError: "Chạm để mở thiệp; mô hình 3D không tải được.",
-        journeyKicker: "hộp năm lớp bật bung", journeyTitle: "Năm điều bất ngờ", mapStamp: "mở ra từng điều bất ngờ", legendCurrent: "Chặng có thể mở", legendDone: "Đã mở", legendLocked: "Còn khoá", progress: n => `${n} / 5 món quà`,
-        stops: ["Lá thư", "Món ngọt", "Trò chơi", "Điều ước", "Lời chúc cuối"], stopOpen: "Mở chặng", stopDone: "Đã mở", stopLocked: "Đang khoá", layerReady: "MỞ MÓN NÀY", layerDone: "ĐÃ MỞ", layerLocked: "CÒN KHOÁ", boxClosedPrompt: "Chạm vào nơ để bung mở hộp quà", boxOpenPrompt: "Chạm tấm thiệp sáng lên để mở chặng tiếp theo", boxFinishedPrompt: "Cả năm món quà đã mở — lời chúc cuối đang chờ bạn", boxClosedLabel: "Mở bung hộp quà", boxOpenedLabel: "Hộp quà đã bung mở", share: "Sao chép link thiệp", shareLocal: "Đăng trang để tạo link gửi", localNotice: "Đây là file đang mở trên máy bạn. Cần xuất bản trang thì người nhận mới mở được link.", copied: "Đã sao chép link cá nhân hoá!", copyError: "Không sao chép được link. Hãy thử lại trên trang đã xuất bản.", footer: "Một tấm thiệp nhỏ, gửi đi thật xa.", close: "Đóng lá thư", continue: "Mở món quà tiếp theo", finish: "Mở thiệp cuối", finalClose: "Giữ lời chúc này",
-        step: n => `Lớp ${n} trên 5`, start: "Mở lá thư", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đã mở.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
+        journeyKicker: "mở hộp quà, gặp một điều bất ngờ", journeyTitle: "Năm lớp quà nhỏ", mapStamp: "mở từng lớp một", legendCurrent: "Lớp đang mở", legendDone: "Đã mở", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp quà`,
+        stops: ["Lá thư", "Món ngọt", "Trò chơi", "Điều ước", "Lời chúc cuối"], stopOpen: "Mở lớp", stopDone: "Đã mở", stopLocked: "Còn bọc", layerReady: "MỞ LỚP QUÀ", layerDone: "ĐÃ MỞ", layerLocked: "CÒN BỌC", boxClosedPrompt: "Tháo nơ để lấy lá thư", boxSmallPrompt: ["", "Mở chiếc hộp nhỏ để tìm món ngọt", "Mở lớp quà kế tiếp để chơi một trò nhỏ", "Mở lớp quà kế tiếp để chọn một điều ước", "Mở món quà cuối cùng để đọc lời chúc"], boxOpenPrompt: "Lá thư đã hé mở — chạm vào thư để đọc", boxOpeningPrompt: "Hộp quà đang mở…", boxFinishedPrompt: "Bạn đã mở hết quà — chúc bạn một mùa Giáng sinh ấm áp", boxClosedLabel: "Tháo nơ để mở hộp quà", boxOpenedLabel: "Mở lá thư bên trong hộp quà", smallBoxLabel: ["", "Mở hộp nhỏ để tìm món ngọt", "Mở hộp quà tiếp theo", "Mở hộp quà tiếp theo", "Mở món quà cuối cùng"], share: "Sao chép link thiệp", shareLocal: "Đăng trang để tạo link gửi", localNotice: "Đây là file đang mở trên máy bạn. Cần xuất bản trang thì người nhận mới mở được link.", copied: "Đã sao chép link cá nhân hoá!", copyError: "Không sao chép được link. Hãy thử lại trên trang đã xuất bản.", footer: "Một tấm thiệp nhỏ, gửi đi thật xa.", close: "Đóng lá thư", continue: "Mở hộp nhỏ bên trong", finish: "Mở thiệp cuối", finalClose: "Khép lại món quà",
+        step: n => `Lớp ${n} trên 5`, start: "Mở hộp nhỏ bên trong", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đang chờ.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
       },
       en: {
-        brand: "Snowpost · a little card from afar", eyebrow: "a little wish, wrapped with care", introCopy: "Tap the bow to unfold the box. Four decorated panels open around five small surprises.",
+        brand: "Snowpost · a little card from afar", eyebrow: "a little wish, wrapped with care", introCopy: "Untie the bow to find a letter. Inside it, another little gift is waiting.",
         toLabel: "To", fromLabel: "From", toPlaceholder: "Recipient's name", fromPlaceholder: "Your name", modeLabel: "Choose the tone", closeMode: "Loved ones", friendsMode: "Friends", acquaintanceMode: "Acquaintances",
         modeNote: { close: "Warm and heartfelt, with no photos or private memories needed.", friends: "Playful and easygoing; it works even when you are not very close.", acquaintance: "Polite and friendly, suitable for a colleague or acquaintance." }, modelLoading: "Preparing the 3D gift box…", modelError: "Tap to open the card; the 3D model could not load.",
-        journeyKicker: "five panels, one big reveal", journeyTitle: "Five little surprises", mapStamp: "open one surprise at a time", legendCurrent: "Ready to open", legendDone: "Opened", legendLocked: "Still locked", progress: n => `${n} / 5 surprises`,
-        stops: ["A letter", "A sweet", "A tiny game", "A wish", "One last note"], stopOpen: "Open this", stopDone: "Opened", stopLocked: "Still locked", layerReady: "OPEN THIS", layerDone: "OPENED", layerLocked: "STILL LOCKED", boxClosedPrompt: "Tap the bow to unfold the gift box", boxOpenPrompt: "Tap the glowing card to open the next surprise", boxFinishedPrompt: "All five surprises are open — your final wish is waiting", boxClosedLabel: "Open the exploding gift box", boxOpenedLabel: "Gift box unfolded", share: "Copy card link", shareLocal: "Publish page to make a link", localNotice: "This file is open only on your device. Publish the page so the recipient can open its link.", copied: "Personalized card link copied!", copyError: "Could not copy the link. Try again on the published page.", footer: "A little card, sent a long way.", close: "Close this note", continue: "Open the next surprise", finish: "Open the final card", finalClose: "Keep this little wish",
-        step: n => `Layer ${n} of 5`, start: "Open the letter", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift layer is open.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
+        journeyKicker: "open a little gift, find a surprise", journeyTitle: "Five little layers", mapStamp: "unwrap one layer at a time", legendCurrent: "Ready to open", legendDone: "Opened", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
+        stops: ["A letter", "A sweet", "A tiny game", "A wish", "One last note"], stopOpen: "Open this", stopDone: "Opened", stopLocked: "Still wrapped", layerReady: "OPEN THIS LAYER", layerDone: "OPENED", layerLocked: "STILL WRAPPED", boxClosedPrompt: "Untie the bow to find a letter", boxSmallPrompt: ["", "Open the little box to find a sweet", "Open the next gift for a tiny game", "Open the next gift to choose a wish", "Open the last little gift for a note"], boxOpenPrompt: "The letter is waiting — tap it to read", boxOpeningPrompt: "Opening your little gift…", boxFinishedPrompt: "You found every gift — wishing you a warm Christmas", boxClosedLabel: "Untie the bow to open the gift box", boxOpenedLabel: "Open the letter inside the gift", smallBoxLabel: ["", "Open the little box to find a sweet", "Open the next little gift", "Open the next little gift", "Open the final little gift"], share: "Copy card link", shareLocal: "Publish page to make a link", localNotice: "This file is open only on your device. Publish the page so the recipient can open its link.", copied: "Personalized card link copied!", copyError: "Could not copy the link. Try again on the published page.", footer: "A little card, sent a long way.", close: "Close this note", continue: "Open the little box inside", finish: "Open the final card", finalClose: "Close the last gift",
+        step: n => `Layer ${n} of 5`, start: "Open the little box inside", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift is waiting.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
       }
     };
 
@@ -489,7 +530,9 @@
       progress: 0, currentStop: 0, boxOpened: false
     };
     const getText = key => ui[state.lang][key];
-    const stopRoot = document.getElementById("map-stops");
+    const giftScene = document.getElementById("gift-scene");
+    const giftTrigger = document.getElementById("gift-trigger");
+    const innerItem = document.getElementById("inner-item");
     const dialog = document.getElementById("stage-dialog");
     const stageHeading = document.getElementById("stage-heading");
     const stageCopy = document.getElementById("stage-copy");
@@ -530,35 +573,41 @@
       document.querySelectorAll("[data-copy]").forEach(node => { node.textContent = getText(node.dataset.copy); });
       updateProgressDisplay();
       document.getElementById("stage-close").setAttribute("aria-label", getText("close"));
-      document.getElementById("gift-trigger").setAttribute("aria-label", state.boxOpened ? getText("boxOpenedLabel") : getText("boxClosedLabel"));
-      updateBoxPrompt();
       updateHeader();
-      renderStops();
+      renderPackage();
     }
     function updateBoxPrompt() {
-      const prompt = state.progress >= 5 ? getText("boxFinishedPrompt") : state.boxOpened ? getText("boxOpenPrompt") : getText("boxClosedPrompt");
+      const prompt = state.progress >= 5 ? getText("boxFinishedPrompt") : state.boxOpened ? (state.progress === 0 ? getText("boxOpenPrompt") : getText("boxOpeningPrompt")) : (state.progress === 0 ? getText("boxClosedPrompt") : getText("boxSmallPrompt")[state.progress]);
       document.getElementById("box-prompt").textContent = prompt;
     }
-    function openGiftBox() {
-      if (state.boxOpened) return;
-      state.boxOpened = true;
-      document.getElementById("gift-scene").classList.add("is-open");
-      document.getElementById("gift-trigger").setAttribute("aria-expanded", "true");
-      document.getElementById("gift-trigger").setAttribute("aria-label", getText("boxOpenedLabel"));
-      window.dispatchEvent(new CustomEvent("snowpost:gift-open"));
+    function renderPackage() {
+      giftScene.dataset.progress = String(state.progress);
+      giftScene.classList.toggle("is-finished", state.progress >= 5);
+      giftScene.classList.toggle("is-open", state.boxOpened);
+      giftTrigger.disabled = state.boxOpened || state.progress >= 5;
+      giftTrigger.setAttribute("aria-expanded", String(state.boxOpened));
+      giftTrigger.setAttribute("aria-label", state.progress === 0 ? getText("boxClosedLabel") : getText("smallBoxLabel")[Math.min(state.progress, 4)] || getText("boxClosedLabel"));
+      giftTrigger.querySelector(".open-hint").textContent = state.progress === 0 ? getText("boxClosedPrompt") : (getText("boxSmallPrompt")[state.progress] || getText("boxClosedPrompt"));
+      innerItem.hidden = !(state.boxOpened && state.progress === 0);
+      innerItem.setAttribute("aria-label", getText("boxOpenedLabel"));
       updateBoxPrompt();
     }
-    function renderStops() {
-      stopRoot.innerHTML = getText("stops").map((label, index) => {
-        const complete = index < state.progress;
-        const unlocked = index <= state.progress;
-        const icon = complete ? "✓" : (unlocked ? stopIcons[index] : "🔒");
-        const stateClass = complete ? "is-done" : (unlocked ? "is-current" : "is-locked");
-        const aria = complete ? getText("stopDone") : (unlocked ? getText("stopOpen") : getText("stopLocked"));
-        const layerState = complete ? getText("layerDone") : (unlocked ? getText("layerReady") : getText("layerLocked"));
-        return `<button class="gift-layer ${stateClass}" type="button" data-stop="${index}" aria-label="${aria}: ${label}" style="--layer-order:${index}" ${unlocked ? "" : "disabled"}><span class="gift-layer-number">${String(index + 1).padStart(2, "0")}</span><span class="gift-layer-icon" aria-hidden="true">${icon}</span><span class="gift-layer-name">${label}</span><span class="gift-layer-state">${layerState}</span></button>`;
-      }).join("");
-      stopRoot.querySelectorAll("[data-stop]").forEach(button => button.addEventListener("click", () => openStop(Number(button.dataset.stop))));
+    function openGiftBox() {
+      if (state.boxOpened || state.progress >= 5) return;
+      state.boxOpened = true;
+      giftScene.classList.add("is-open");
+      giftTrigger.disabled = true;
+      giftTrigger.setAttribute("aria-expanded", "true");
+      window.dispatchEvent(new CustomEvent("snowpost:gift-open"));
+      if (state.progress > 0) {
+        giftScene.classList.add("is-opening");
+        window.setTimeout(() => {
+          giftScene.classList.remove("is-opening");
+          openStop(state.progress);
+        }, 680);
+      }
+      renderPackage();
+      updateBoxPrompt();
     }
     function setFeedback(message) { stageFeedback.textContent = message || ""; }
     function setNext(label, enabled, action) {
@@ -567,9 +616,8 @@
       nextButton.onclick = action;
     }
     function openStop(index) {
-      if (index > state.progress) return;
+      if (index !== state.progress || !state.boxOpened) return;
       state.currentStop = index;
-      if (index === 4 && state.progress < 5) { state.progress = 5; saveProgress(); updateProgressDisplay(); updateBoxPrompt(); renderStops(); }
       renderStage(index);
       if (!dialog.open) dialog.showModal();
     }
@@ -595,16 +643,13 @@
       }
     }
     function advance(index) {
-      state.progress = Math.max(state.progress, index + 1);
+      if (index !== state.progress) return;
+      state.progress = index + 1;
+      state.boxOpened = state.progress >= 5;
       saveProgress();
       updateProgressDisplay();
-      updateBoxPrompt();
-      renderStops();
+      renderPackage();
       dialog.close();
-      if (state.progress < 5) {
-        const nextStop = stopRoot.querySelector(`[data-stop="${state.progress}"]`);
-        nextStop?.classList.add("is-current");
-      }
     }
     function renderTreatChoices() {
       let selected = -1;
@@ -673,13 +718,19 @@
         image.alt = state.lang === "vi" ? "Ảnh đính kèm trong thiệp" : "Photo attached to the card";
         stageInteraction.querySelector(".final-card").append(image);
       }
-      setNext(getText("finalClose"), true, () => dialog.close());
+      setNext(getText("finalClose"), true, () => advance(4));
     }
     document.getElementById("stage-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-    document.getElementById("gift-trigger").addEventListener("click", openGiftBox);
+    dialog.addEventListener("close", () => {
+      if (state.boxOpened && state.progress > 0 && state.progress < 5) {
+        state.boxOpened = false;
+        renderPackage();
+      }
+    });
+    giftTrigger.addEventListener("click", openGiftBox);
+    innerItem.addEventListener("click", () => openStop(0));
     readProgress(); applyLanguage();
-    if (state.progress > 0) openGiftBox();
   </script>
 </body>
 </html>

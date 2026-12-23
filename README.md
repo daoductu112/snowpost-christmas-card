@@ -5,7 +5,7 @@ A mobile-first Christmas card journey built as a static site. The recipient foll
 ## Pages
 
 - `index.html` is the recipient experience. A personalized gift link opens directly to the card and its five interactive stops.
-- `gift-box-explosion.html` is the new recipient experience. A five-panel box unfolds into a cross of decorated paper flaps, with five personalized stops placed across the open box. Each next stop stays locked until the previous one is complete.
+- `gift-box-explosion.html` is the new nested-gift recipient experience. The recipient opens one package at a time: a large gift reveals a letter, then smaller gifts lead into the sweet, game, wish, and final note. Each layer stays hidden until the previous one is complete.
 - `gift-box-3d.html` is the previous 3D recipient experience. It uses an interactive GLB gift model with a separately animated lid, then fans five paper cards out above the box. Keep it available as another design option.
 - `gift-box.glb` is the CC0 Christmas gift model from [Grab3D](https://grab3d.com/models/props/gift-box/). Its lid, bow, and tag are a separate model node, so the page animates the real 3D lid opening.
 - `gift-box.html` is the previous paper-box experience. Keep it as a rollback option.
