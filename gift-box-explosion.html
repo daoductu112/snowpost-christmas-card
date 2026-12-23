@@ -162,7 +162,7 @@
     .stage-dialog[open] { animation: paper-unfold .38s cubic-bezier(.16,.78,.28,1) both; }
     @keyframes paper-unfold { from { opacity: 0; transform: perspective(900px) rotateX(-14deg) translateY(25px) scale(.95); } to { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0) scale(1); } }
     @media (max-width: 680px) {
-      .page { width: min(100% - 24px, 520px); padding-top: 14px; }
+      .page { width: calc(100% - 24px); max-width: 520px; padding-top: 14px; }
       .intro { margin: 28px auto 18px; }
       h1 { font-size: clamp(34px, 9vw, 43px); }
       .intro-copy { padding: 0 7px; font-size: 13px; }
@@ -459,6 +459,17 @@
     @keyframes box-pop-away { 0% { opacity: 1; transform: translate(-50%,-50%) translateY(0) scale(1) rotateZ(0); } 22% { opacity: 1; transform: translate(-50%,-50%) translateY(-18px) scale(1.04) rotateZ(-2deg); } 62% { opacity: .96; transform: translate(-50%,-50%) translateY(-35px) scale(.84) rotateZ(2deg); } 100% { opacity: .35; transform: translate(-50%,-50%) translateY(-65px) scale(.58) rotateZ(-3deg); } }
     .gift-scene.is-open[data-progress="0"] .inner-item { pointer-events: auto; transition: opacity .45s ease 1.43s, transform .8s cubic-bezier(.16,.76,.2,1) 1.34s, visibility .01s linear 1.43s; }
     @media (max-width: 620px) {
+      .topbar { min-width: 0; }
+      .brand { min-width: 0; max-width: 100%; font-size: 14px; }
+      .brand > span:last-child { overflow-wrap: anywhere; }
+      .intro { width: 100%; }
+      h1 { max-width: 100%; font-size: clamp(30px, 8.5vw, 41px); overflow-wrap: anywhere; text-wrap: balance; }
+      .journey-head { min-width: 0; gap: 10px; }
+      .journey-head > div:first-child { min-width: 0; }
+      .journey-title { overflow-wrap: anywhere; }
+      .progress-box { min-width: 94px; }
+      .progress-track { width: 94px; }
+      .gift-scene { width: 100%; }
       .popup-card { width: calc(100% - 28px); height: 228px; }
       .popup-back-page { height: 158px; }
       .popup-page { height: 140px; }
@@ -565,7 +576,7 @@
   <script>
     const ui = {
       vi: {
-        brand: "Snowpost · bưu điện mùa tuyết", eyebrow: "một câu chuyện nhỏ mùa Giáng sinh", introCopy: "Ở bưu điện mùa tuyết, chú chuột đưa thư đang chờ trao bạn một món quà. Chạm vào hộp quà lớn để bắt đầu mở từng lớp.",
+        brand: "Snowpost · bưu điện mùa tuyết", eyebrow: "một câu chuyện nhỏ mùa Giáng sinh", introCopy: "Ở bưu điện mùa tuyết, chú heo đưa thư đang chờ trao bạn một món quà. Chạm vào hộp quà lớn để bắt đầu mở từng lớp.",
         toLabel: "Gửi tới", fromLabel: "Từ", toPlaceholder: "Tên người nhận", fromPlaceholder: "Tên của bạn", modeLabel: "Chọn giọng điệu", closeMode: "Người thân", friendsMode: "Bạn bè", acquaintanceMode: "Người quen",
         modeNote: { close: "Ấm áp và tình cảm, không cần ảnh hay kỷ niệm riêng.", friends: "Vui vẻ, nhẹ nhàng; không cần phải quá thân.", acquaintance: "Lịch sự, thân thiện, hợp gửi đồng nghiệp hoặc người quen." }, modelLoading: "Đang chuẩn bị hộp quà 3D…", modelError: "Chạm để mở thiệp; mô hình 3D không tải được.",
         journeyKicker: "một câu chuyện được gói thành quà", journeyTitle: "Bưu điện mùa tuyết", mapStamp: "mở từng lớp một", legendCurrent: "Lớp đang mở", legendDone: "Đã mở", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp quà`,
@@ -573,7 +584,7 @@
         step: n => `Lớp ${n} trên 5`, start: "Mở hộp nhỏ bên trong", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đang chờ.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", stampInstruction: "Lật các con tem mùa đông và tìm đủ ba cặp giống nhau.", starInstruction: "Nối ba ngôi sao theo thứ tự để gửi một điều ước lên trời.", starHint: n => `Hãy chạm vào ngôi sao thứ ${n}.`, starWrong: "Chòm sao này đang chờ theo thứ tự khác — thử ngôi sao sáng kế tiếp nhé.", starsComplete: "Chòm sao đã sáng lên. Chọn một điều ước để gửi đi.", starLabel: n => `Ngôi sao thứ ${n}`, finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
       },
       en: {
-        brand: "Snowpost · winter post office", eyebrow: "a little Christmas story", introCopy: "At the winter post office, a tiny mouse courier is waiting with a gift for you. Tap the big gift box to begin unwrapping the story.",
+        brand: "Snowpost · winter post office", eyebrow: "a little Christmas story", introCopy: "At the winter post office, a tiny pig courier is waiting with a gift for you. Tap the big gift box to begin unwrapping the story.",
         toLabel: "To", fromLabel: "From", toPlaceholder: "Recipient's name", fromPlaceholder: "Your name", modeLabel: "Choose the tone", closeMode: "Loved ones", friendsMode: "Friends", acquaintanceMode: "Acquaintances",
         modeNote: { close: "Warm and heartfelt, with no photos or private memories needed.", friends: "Playful and easygoing; it works even when you are not very close.", acquaintance: "Polite and friendly, suitable for a colleague or acquaintance." }, modelLoading: "Preparing the 3D gift box…", modelError: "Tap to open the card; the 3D model could not load.",
         journeyKicker: "a little story, wrapped as a gift", journeyTitle: "The winter post office", mapStamp: "unwrap one layer at a time", legendCurrent: "Ready to open", legendDone: "Opened", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
@@ -619,24 +630,11 @@
         gift = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(padded), char => char.charCodeAt(0))));
       }
     } catch { gift = {}; }
-    function stableGiftId(value) {
-      let first = 2166136261;
-      let second = 2246822519;
-      for (let i = 0; i < value.length; i++) {
-        const code = value.charCodeAt(i);
-        first = Math.imul(first ^ code, 16777619);
-        second = Math.imul(second ^ code, 3266489917);
-      }
-      return `legacy-${(first >>> 0).toString(36)}${(second >>> 0).toString(36)}`;
-    }
     const state = {
       lang: (gift.lang || params.get("lang")) === "en" ? "en" : "vi",
       mode: ["close", "friends", "acquaintance"].includes(gift.mode || params.get("mode")) ? (gift.mode || params.get("mode")) : "close",
       to: typeof gift.to === "string" ? gift.to : (params.get("to") || ""),
       from: typeof gift.from === "string" ? gift.from : (params.get("from") || ""),
-      giftId: typeof gift.id === "string" && gift.id
-        ? gift.id
-        : (location.hash.startsWith("#gift=") ? stableGiftId(location.hash.slice(6)) : ""),
       stages: Array.isArray(gift.stages) ? gift.stages : null,
       image: typeof gift.image === "string" && (gift.image.startsWith("data:image/") || (() => { try { return new URL(gift.image).protocol === "https:"; } catch { return false; } })()) ? gift.image : "",
       progress: 0, currentStop: 0, boxOpened: false
@@ -658,20 +656,6 @@
     let memoryLocked = false;
     let toastTimer;
 
-    function keyForProgress() {
-      return state.giftId
-        ? `snowpost:gift-box-explosion:${state.giftId}`
-        : `snowpost:gift-box-explosion:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`;
-    }
-    function readProgress() {
-      if (!state.giftId && !state.to.trim()) { state.progress = 0; return; }
-      try { state.progress = Math.min(5, Math.max(0, Number(localStorage.getItem(keyForProgress())) || 0)); }
-      catch { state.progress = 0; }
-    }
-    function saveProgress() {
-      if (!state.giftId && !state.to.trim()) return;
-      try { localStorage.setItem(keyForProgress(), String(state.progress)); } catch { /* storage may be unavailable */ }
-    }
     function updateProgressDisplay() {
       document.getElementById("progress-label").textContent = getText("progress")(state.progress);
       document.querySelector(".progress-track").setAttribute("aria-valuenow", String(state.progress));
@@ -760,7 +744,6 @@
       if (index !== state.progress) return;
       state.progress = index + 1;
       state.boxOpened = state.progress >= 5;
-      saveProgress();
       updateProgressDisplay();
       renderPackage();
       dialog.close();
@@ -867,7 +850,7 @@
     });
     giftTrigger.addEventListener("click", openGiftBox);
     innerItem.addEventListener("click", () => openStop(0));
-    readProgress(); applyLanguage();
+    applyLanguage();
   </script>
 </body>
 </html>
