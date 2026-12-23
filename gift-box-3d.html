@@ -416,8 +416,8 @@
 
     function keyForProgress() {
       return state.giftId
-        ? `snowpost:gift-box:${state.giftId}`
-        : `snowpost:gift-box:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`;
+        ? `snowpost:gift-box-3d:${state.giftId}`
+        : `snowpost:gift-box-3d:${state.mode}:${state.to.trim().toLowerCase() || "guest"}`;
     }
     function readProgress() {
       try { state.progress = Math.min(5, Math.max(0, Number(localStorage.getItem(keyForProgress())) || 0)); }
@@ -709,7 +709,7 @@
           boxRoot.rotation.x = .04 * e;
           boxRoot.position.y = -.34 + .045 * e;
           if (lidPivot) {
-            lidPivot.position.set(lidHome.x, lidHome.y + .22 * e, lidHome.z - .025 * e);
+            lidPivot.position.set(lidHome.x, lidHome.y + .08 * e, lidHome.z - .015 * e);
             lidPivot.rotation.x = -1.18 * e;
             lidPivot.rotation.z = -.10 * e;
           }
