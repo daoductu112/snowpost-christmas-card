@@ -86,7 +86,7 @@
         <div class="field"><label for="from">Từ</label><input id="from" type="text" maxlength="32" placeholder="Tên của bạn" autocomplete="off"></div>
         <div class="field"><label for="mode">Mối quan hệ</label><select id="mode"><option value="close">Người thân</option><option value="friends">Bạn bè</option><option value="acquaintance">Người quen</option></select></div>
         <div class="field"><label for="lang">Ngôn ngữ thiệp</label><select id="lang"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div>
-        <div class="field full"><label for="experience">Trải nghiệm người nhận</label><select id="experience"><option value="box">Hộp quà 3D · mô hình mở thật</option><option value="box-previous">Hộp quà giấy · bản trước</option><option value="classic">Ngôi làng tuyết · bản gốc</option></select><p class="help">Bạn có thể chọn bản mới hoặc quay lại một trong hai trải nghiệm cũ.</p></div>
+        <div class="field full"><label for="experience">Trải nghiệm người nhận</label><select id="experience"><option value="explosion">Hộp quà bung cánh · kiểu explosion box</option><option value="box">Hộp quà 3D · mô hình mở thật</option><option value="box-previous">Hộp quà giấy · bản trước</option><option value="classic">Ngôi làng tuyết · bản gốc</option></select><p class="help">Chọn hộp bung cánh mới hoặc quay lại một trong ba trải nghiệm trước.</p></div>
       </div>
       <p class="help">Chọn mẫu theo mối quan hệ trước, sau đó sửa từng câu bên dưới cho đúng ý bạn.</p>
     </section>
@@ -337,7 +337,7 @@
       }
       const data = { v: 1, id: makeGiftId(), to: document.getElementById("to").value.trim(), from: document.getElementById("from").value.trim(), mode: modeInput.value, lang: langInput.value, stages: currentStages(), image: includeImage ? attachedImage : "" };
       if (data.stages.some(pair => !pair[0] || !pair[1])) { status.textContent = "Mỗi chặng cần có cả tiêu đề và lời nhắn."; return; }
-      const recipientPage = experienceInput.value === "classic" ? "./index.html" : experienceInput.value === "box-previous" ? "./gift-box.html" : "./gift-box-3d.html";
+      const recipientPage = experienceInput.value === "classic" ? "./index.html" : experienceInput.value === "box-previous" ? "./gift-box.html" : experienceInput.value === "box" ? "./gift-box-3d.html" : "./gift-box-explosion.html";
       const url = new URL(recipientPage, location.href);
       url.hash = `gift=${encodeGift(data)}`;
       document.getElementById("gift-link").value = url.toString();

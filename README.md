@@ -5,11 +5,12 @@ A mobile-first Christmas card journey built as a static site. The recipient foll
 ## Pages
 
 - `index.html` is the recipient experience. A personalized gift link opens directly to the card and its five interactive stops.
-- `gift-box-3d.html` is the new recipient experience. It uses an interactive GLB gift model with a separately animated lid, then fans five paper cards out above the box. Each next stop stays locked until the previous one is complete.
+- `gift-box-explosion.html` is the new recipient experience. A five-panel box unfolds into a cross of decorated paper flaps, with five personalized stops placed across the open box. Each next stop stays locked until the previous one is complete.
+- `gift-box-3d.html` is the previous 3D recipient experience. It uses an interactive GLB gift model with a separately animated lid, then fans five paper cards out above the box. Keep it available as another design option.
 - `gift-box.glb` is the CC0 Christmas gift model from [Grab3D](https://grab3d.com/models/props/gift-box/). Its lid, bow, and tag are a separate model node, so the page animates the real 3D lid opening.
 - `gift-box.html` is the previous paper-box experience. Keep it as a rollback option.
-- `create.html` is the sender studio. Set the recipient and sender names, choose a relationship tone, language, and one of the three recipient experiences, edit the title and message at every stop, then create and copy the gift link. The original snowy village remains available in `index.html`. For photos, choose a compression level and download the compressed file. Upload it to the public GitHub repository with the studio's upload link, commit it to `main`, then copy the matching Raw URL into the photo field. This keeps the gift link short enough for messaging apps. Local photos can still be embedded directly in the gift link as a fallback, and the studio also creates text-only links.
-- `card-copy.js` contains the suggested copy shared by both pages.
+- `create.html` is the sender studio. Set the recipient and sender names, choose a relationship tone, language, and one of the four recipient experiences, edit the title and message at every stop, then create and copy the gift link. The original snowy village remains available in `index.html`. For photos, choose a compression level and download the compressed file. Upload it to the public GitHub repository with the studio's upload link, commit it to `main`, then copy the matching Raw URL into the photo field. This keeps the gift link short enough for messaging apps. Local photos can still be embedded directly in the gift link as a fallback, and the studio also creates text-only links.
+- `card-copy.js` contains the suggested copy shared by the recipient experiences.
 
 Each generated card link has its own progress key. A new card starts with only the first stop open; visited stops remain saved when the recipient reopens that same link in the same browser. Existing personalized links also get an independent key based on their content.
 
