@@ -385,6 +385,53 @@
       .gift-scene[data-progress="3"] .closed-gift { transform: translate(-50%,-50%) scale(.54); }
       .gift-scene[data-progress="4"] .closed-gift { transform: translate(-50%,-50%) scale(.46); }
     }
+
+    /* Picture-book art direction for the winter post office. */
+    h1, .journey-title, .stage-heading, .final-card h3 { font-family: Georgia, "Times New Roman", serif; }
+    .gift-scene {
+      border: 7px solid #fff8e8;
+      background-color: #dce9dc;
+      background-image: linear-gradient(180deg, rgba(39,62,48,.02), rgba(35,60,46,.14)), url("./storybook-post-office.jpg");
+      background-position: center 53%;
+      background-size: cover;
+      box-shadow: 0 18px 44px rgba(64,55,38,.19), inset 0 0 0 1px rgba(132,105,62,.18);
+    }
+    .gift-scene::before { z-index: 0; background: linear-gradient(180deg, rgba(255,248,226,.05), transparent 47%, rgba(30,53,40,.13)); }
+    .scene-glow { background: #f4d58c75; }
+    .scene-snow { color: #fff9e9; text-shadow: 0 1px 5px #34504180; }
+    .gift-box-front, .closed-front { box-shadow: inset 0 1px #f08e71, inset 0 -12px 22px #7e302e35, 0 6px 12px #50352a35; }
+    .stage-dialog { border: 2px solid #d6c18b; background: #fffaf0; box-shadow: 0 26px 90px rgba(35,48,37,.34), inset 0 0 0 5px #f6ecd5; }
+    .stage-inner { padding: 28px 27px 23px; }
+    .stage-heading { font-weight: 600; }
+    .stage-illustration { border-radius: 50% 50% 46% 46%; background: #f6edd8; }
+    .choice { border-radius: 5px; border-color: #dfd0a9; background: #fffdf7; box-shadow: 0 3px 8px rgba(74,62,37,.06); }
+    .choice[aria-pressed="true"] { background: #f0f4e9; }
+    .mini-game-copy { margin: 15px 0 -7px; color: #6a786d; font-size: 12px; line-height: 1.55; text-align: center; }
+    .memory-card { position: relative; border: 1px solid #cfb77d; border-radius: 5px; background: #fffbef; color: #9b493e; box-shadow: 0 4px 8px rgba(74,62,37,.1); }
+    .memory-card::after { position: absolute; inset: 5px; border: 1px dashed rgba(154,119,62,.42); content: ""; pointer-events: none; }
+    .memory-card.is-hidden { border-color: #e6d29c; background: linear-gradient(145deg, #477558, #285942); color: #ffedc3; }
+    .memory-card.is-matched { background: #f4f4e8; }
+    .constellation-board { position: relative; width: min(100%, 320px); height: 148px; margin: 9px auto 0; border: 1px solid #e7dbbc; border-radius: 12px; background: radial-gradient(ellipse at 50% 42%, #fffdf4, #f4efdf); }
+    .constellation-board svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .constellation-line { fill: none; stroke: #c6a556; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; stroke-dasharray: 5 5; }
+    .constellation-star { position: absolute; display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 1px solid #dbc98f; border-radius: 50%; background: #fffaf0; color: #b18b3f; font-size: 23px; box-shadow: 0 3px 8px #6b5c3420; transform: translate(-50%,-50%); cursor: pointer; transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+    .constellation-star:hover:not(:disabled) { transform: translate(-50%,-50%) scale(1.08); }
+    .constellation-star.is-lit { border-color: #c9a64f; background: #f4dfa1; color: #966c2a; box-shadow: 0 0 0 5px #e9d39c66, 0 3px 9px #6b5c3430; }
+    .constellation-star:disabled { cursor: default; }
+    .wish-choices[hidden] { display: none; }
+    .wish-choices { margin-top: 9px; }
+    @media (max-width: 620px) {
+      .gift-scene {
+        background-image: linear-gradient(180deg, rgba(39,62,48,.01), rgba(35,60,46,.1)), url("./storybook-post-office-mobile.jpg");
+        background-position: center 52%;
+      }
+      .stage-inner { padding: 24px 17px 18px; }
+      .choices { gap: 7px; }
+      .choice { min-height: 96px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .constellation-star, .memory-card { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -453,20 +500,20 @@
   <script>
     const ui = {
       vi: {
-        brand: "Snowpost · thiệp từ xa", eyebrow: "một lời chúc được gói thành quà", introCopy: "Tháo nơ để đọc lá thư. Đọc xong, bạn sẽ tìm thấy một chiếc hộp nhỏ bên trong.",
+        brand: "Snowpost · bưu điện mùa tuyết", eyebrow: "một câu chuyện nhỏ mùa Giáng sinh", introCopy: "Ở bưu điện mùa tuyết, chú chuột đưa thư đang chờ trao bạn một món quà. Mở từng lớp để khám phá câu chuyện bên trong.",
         toLabel: "Gửi tới", fromLabel: "Từ", toPlaceholder: "Tên người nhận", fromPlaceholder: "Tên của bạn", modeLabel: "Chọn giọng điệu", closeMode: "Người thân", friendsMode: "Bạn bè", acquaintanceMode: "Người quen",
         modeNote: { close: "Ấm áp và tình cảm, không cần ảnh hay kỷ niệm riêng.", friends: "Vui vẻ, nhẹ nhàng; không cần phải quá thân.", acquaintance: "Lịch sự, thân thiện, hợp gửi đồng nghiệp hoặc người quen." }, modelLoading: "Đang chuẩn bị hộp quà 3D…", modelError: "Chạm để mở thiệp; mô hình 3D không tải được.",
-        journeyKicker: "mở hộp quà, gặp một điều bất ngờ", journeyTitle: "Năm lớp quà nhỏ", mapStamp: "mở từng lớp một", legendCurrent: "Lớp đang mở", legendDone: "Đã mở", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp quà`,
+        journeyKicker: "một câu chuyện được gói thành quà", journeyTitle: "Bưu điện mùa tuyết", mapStamp: "mở từng lớp một", legendCurrent: "Lớp đang mở", legendDone: "Đã mở", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp quà`,
         stops: ["Lá thư", "Món ngọt", "Trò chơi", "Điều ước", "Lời chúc cuối"], stopOpen: "Mở lớp", stopDone: "Đã mở", stopLocked: "Còn bọc", layerReady: "MỞ LỚP QUÀ", layerDone: "ĐÃ MỞ", layerLocked: "CÒN BỌC", boxClosedPrompt: "Tháo nơ để lấy lá thư", boxSmallPrompt: ["", "Mở chiếc hộp nhỏ để tìm món ngọt", "Mở lớp quà kế tiếp để chơi một trò nhỏ", "Mở lớp quà kế tiếp để chọn một điều ước", "Mở món quà cuối cùng để đọc lời chúc"], boxOpenPrompt: "Lá thư đã hé mở — chạm vào thư để đọc", boxOpeningPrompt: "Hộp quà đang mở…", boxFinishedPrompt: "Bạn đã mở hết quà — chúc bạn một mùa Giáng sinh ấm áp", boxClosedLabel: "Tháo nơ để mở hộp quà", boxOpenedLabel: "Mở lá thư bên trong hộp quà", smallBoxLabel: ["", "Mở hộp nhỏ để tìm món ngọt", "Mở hộp quà tiếp theo", "Mở hộp quà tiếp theo", "Mở món quà cuối cùng"], share: "Sao chép link thiệp", shareLocal: "Đăng trang để tạo link gửi", localNotice: "Đây là file đang mở trên máy bạn. Cần xuất bản trang thì người nhận mới mở được link.", copied: "Đã sao chép link cá nhân hoá!", copyError: "Không sao chép được link. Hãy thử lại trên trang đã xuất bản.", footer: "Một tấm thiệp nhỏ, gửi đi thật xa.", close: "Đóng lá thư", continue: "Mở hộp nhỏ bên trong", finish: "Mở thiệp cuối", finalClose: "Khép lại món quà",
-        step: n => `Lớp ${n} trên 5`, start: "Mở hộp nhỏ bên trong", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đang chờ.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
+        step: n => `Lớp ${n} trên 5`, start: "Mở hộp nhỏ bên trong", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đang chờ.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", stampInstruction: "Lật các con tem mùa đông và tìm đủ ba cặp giống nhau.", starInstruction: "Nối ba ngôi sao theo thứ tự để gửi một điều ước lên trời.", starHint: n => `Hãy chạm vào ngôi sao thứ ${n}.`, starWrong: "Chòm sao này đang chờ theo thứ tự khác — thử ngôi sao sáng kế tiếp nhé.", starsComplete: "Chòm sao đã sáng lên. Chọn một điều ước để gửi đi.", starLabel: n => `Ngôi sao thứ ${n}`, finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
       },
       en: {
-        brand: "Snowpost · a little card from afar", eyebrow: "a little wish, wrapped with care", introCopy: "Untie the bow to find a letter. Inside it, another little gift is waiting.",
+        brand: "Snowpost · winter post office", eyebrow: "a little Christmas story", introCopy: "At the winter post office, a tiny mouse courier is waiting with a gift for you. Unwrap each layer to discover the story inside.",
         toLabel: "To", fromLabel: "From", toPlaceholder: "Recipient's name", fromPlaceholder: "Your name", modeLabel: "Choose the tone", closeMode: "Loved ones", friendsMode: "Friends", acquaintanceMode: "Acquaintances",
         modeNote: { close: "Warm and heartfelt, with no photos or private memories needed.", friends: "Playful and easygoing; it works even when you are not very close.", acquaintance: "Polite and friendly, suitable for a colleague or acquaintance." }, modelLoading: "Preparing the 3D gift box…", modelError: "Tap to open the card; the 3D model could not load.",
-        journeyKicker: "open a little gift, find a surprise", journeyTitle: "Five little layers", mapStamp: "unwrap one layer at a time", legendCurrent: "Ready to open", legendDone: "Opened", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
+        journeyKicker: "a little story, wrapped as a gift", journeyTitle: "The winter post office", mapStamp: "unwrap one layer at a time", legendCurrent: "Ready to open", legendDone: "Opened", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
         stops: ["A letter", "A sweet", "A tiny game", "A wish", "One last note"], stopOpen: "Open this", stopDone: "Opened", stopLocked: "Still wrapped", layerReady: "OPEN THIS LAYER", layerDone: "OPENED", layerLocked: "STILL WRAPPED", boxClosedPrompt: "Untie the bow to find a letter", boxSmallPrompt: ["", "Open the little box to find a sweet", "Open the next gift for a tiny game", "Open the next gift to choose a wish", "Open the last little gift for a note"], boxOpenPrompt: "The letter is waiting — tap it to read", boxOpeningPrompt: "Opening your little gift…", boxFinishedPrompt: "You found every gift — wishing you a warm Christmas", boxClosedLabel: "Untie the bow to open the gift box", boxOpenedLabel: "Open the letter inside the gift", smallBoxLabel: ["", "Open the little box to find a sweet", "Open the next little gift", "Open the next little gift", "Open the final little gift"], share: "Copy card link", shareLocal: "Publish page to make a link", localNotice: "This file is open only on your device. Publish the page so the recipient can open its link.", copied: "Personalized card link copied!", copyError: "Could not copy the link. Try again on the published page.", footer: "A little card, sent a long way.", close: "Close this note", continue: "Open the little box inside", finish: "Open the final card", finalClose: "Close the last gift",
-        step: n => `Layer ${n} of 5`, start: "Open the little box inside", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift is waiting.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
+        step: n => `Layer ${n} of 5`, start: "Open the little box inside", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift is waiting.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", stampInstruction: "Turn over the winter postage stamps and find all three matching pairs.", starInstruction: "Connect three stars in order to send a wish into the night sky.", starHint: n => `Tap star ${n}.`, starWrong: "This constellation has another order — look for the next glowing star.", starsComplete: "The constellation is shining. Choose a wish to send.", starLabel: n => `Star ${n}`, finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
       }
     };
 
@@ -664,9 +711,9 @@
       setNext(getText("continue"), false, () => advance(1));
     }
     function renderMemoryGame() {
-      const symbols = ["❄", "★", "🎁", "❄", "★", "🎁"].sort(() => Math.random() - .5);
+      const symbols = ["❄", "✦", "✉", "❄", "✦", "✉"].sort(() => Math.random() - .5);
       firstCard = null; secondCard = null; matchedPairs = new Set(); memoryLocked = false;
-      stageInteraction.innerHTML = `<div class="memory-grid">${symbols.map((symbol, i) => `<button class="memory-card is-hidden" type="button" data-card="${i}" data-symbol="${symbol}" aria-label="${getText("step")(3)} ${i + 1}">?</button>`).join("")}</div>`;
+      stageInteraction.innerHTML = `<p class="mini-game-copy">${getText("stampInstruction")}</p><div class="memory-grid">${symbols.map((symbol, i) => `<button class="memory-card is-hidden" type="button" data-card="${i}" data-symbol="${symbol}" aria-label="${getText("step")(3)} ${i + 1}">✉</button>`).join("")}</div>`;
       stageInteraction.querySelectorAll("[data-card]").forEach(button => button.addEventListener("click", () => flipCard(button)));
       setFeedback(getText("matched")(0));
       setNext(getText("continue"), false, () => advance(2));
@@ -689,7 +736,7 @@
       } else {
         memoryLocked = true;
         setTimeout(() => {
-          for (const card of [firstCard, secondCard]) { card.classList.add("is-hidden"); card.textContent = "?"; }
+          for (const card of [firstCard, secondCard]) { card.classList.add("is-hidden"); card.textContent = "✉"; }
           firstCard = null; secondCard = null; memoryLocked = false;
         }, 650);
       }
@@ -697,8 +744,31 @@
     function renderWishChoices() {
       let selected = -1;
       const options = wishes[state.lang];
-      stageInteraction.innerHTML = `<div class="choices">${options.map((item, i) => `<button class="choice" type="button" data-wish="${i}" aria-pressed="false"><span class="choice-icon" aria-hidden="true">${item.icon}</span><span class="choice-name">${item.title}</span></button>`).join("")}</div>`;
+      const points = [[36, 100], [150, 24], [264, 100]];
+      stageInteraction.innerHTML = `<p class="mini-game-copy">${getText("starInstruction")}</p><div class="constellation-board"><svg viewBox="0 0 300 148" aria-hidden="true"><polyline class="constellation-line" id="constellation-line" points=""></polyline></svg>${points.map(([x, y], i) => `<button class="constellation-star" type="button" data-star="${i}" aria-label="${getText("starLabel")(i + 1)}" style="left:${x / 3}%;top:${y / 148 * 100}%">✦</button>`).join("")}</div><div class="choices wish-choices" id="wish-choices" hidden>${options.map((item, i) => `<button class="choice" type="button" data-wish="${i}" aria-pressed="false"><span class="choice-icon" aria-hidden="true">${item.icon}</span><span class="choice-name">${item.title}</span></button>`).join("")}</div>`;
+      let starsFound = 0;
+      const stars = [...stageInteraction.querySelectorAll("[data-star]")];
+      const line = stageInteraction.querySelector("#constellation-line");
+      const wishChoices = stageInteraction.querySelector("#wish-choices");
+      setFeedback(getText("starHint")(1));
+      stars.forEach(button => button.addEventListener("click", () => {
+        if (Number(button.dataset.star) !== starsFound) {
+          setFeedback(getText("starWrong"));
+          return;
+        }
+        button.classList.add("is-lit");
+        button.setAttribute("aria-pressed", "true");
+        button.disabled = true;
+        line.setAttribute("points", points.slice(0, starsFound + 1).map(([x, y]) => `${x},${y}`).join(" "));
+        starsFound += 1;
+        if (starsFound < points.length) setFeedback(getText("starHint")(starsFound + 1));
+        else {
+          setFeedback(getText("starsComplete"));
+          wishChoices.hidden = false;
+        }
+      }));
       stageInteraction.querySelectorAll("[data-wish]").forEach(button => button.addEventListener("click", () => {
+        if (starsFound !== points.length) return;
         selected = Number(button.dataset.wish);
         stageInteraction.querySelectorAll("[data-wish]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
         setFeedback(options[selected].result);
