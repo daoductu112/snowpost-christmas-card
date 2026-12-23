@@ -742,7 +742,7 @@
     function createStagePhoto(filename, altText, variant = "") {
       const image = document.createElement("img");
       image.className = `stage-photo${variant ? ` ${variant}` : ""}`;
-      image.src = `./assets/${filename}`;
+      image.src = `./${filename}`;
       image.alt = altText;
       image.decoding = "async";
       return image;
