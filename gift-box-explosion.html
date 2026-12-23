@@ -426,6 +426,50 @@
     .constellation-star:disabled { cursor: default; }
     .wish-choices[hidden] { display: none; }
     .wish-choices { margin-top: 9px; }
+    /* Slow paper-theatre reveal: the box lifts, the spread opens, then the letter rises. */
+    .explosion-cross { display: none; }
+    .popup-card { position: absolute; top: 50%; left: 50%; z-index: 4; width: min(410px,calc(100% - 34px)); height: 250px; perspective: 1100px; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%,-50%) translateY(105px) scale(.56) rotateX(24deg); transition: opacity .42s ease, transform 1.28s cubic-bezier(.18,.74,.2,1), visibility .01s linear 1.7s; }
+    .gift-scene.is-open .popup-card { opacity: 1; visibility: visible; transform: translate(-50%,-50%) translateY(18px) scale(1) rotateX(0); transition-delay: .36s,.36s,0s; }
+    .popup-spread { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .popup-back-page { position: absolute; bottom: 12px; left: 50%; width: 90%; height: 174px; border: 1px solid #cfb777; border-radius: 7px; background: linear-gradient(160deg,#fff9e9,#eadbb5); box-shadow: 0 18px 28px #081f1a55, inset 0 0 0 7px #fff8e8; transform: translateX(-50%) rotateX(80deg); transform-origin: bottom center; transition: transform .95s cubic-bezier(.2,.75,.2,1) .62s; }
+    .gift-scene.is-open .popup-back-page { transform: translateX(-50%) rotateX(0deg); }
+    .popup-page { position: absolute; bottom: 12px; width: 45%; height: 154px; border: 1px solid #d0bc83; background: linear-gradient(145deg,#fffdf4,#f0e4c5); box-shadow: 0 9px 15px #4a3a2225, inset 0 0 0 5px #fff9e9; transform-style: preserve-3d; transition: transform 1.05s cubic-bezier(.18,.75,.2,1); }
+    .popup-page--left { left: 5%; border-radius: 8px 3px 2px 10px; transform: perspective(550px) rotateY(-87deg) rotateX(5deg); transform-origin: right bottom; }
+    .popup-page--right { right: 5%; border-radius: 3px 8px 10px 2px; transform: perspective(550px) rotateY(87deg) rotateX(5deg); transform-origin: left bottom; }
+    .gift-scene.is-open .popup-page--left { transform: perspective(550px) rotateY(-13deg) rotateX(2deg); transition-delay: .72s; }
+    .gift-scene.is-open .popup-page--right { transform: perspective(550px) rotateY(13deg) rotateX(2deg); transition-delay: .86s; }
+    .popup-diorama { position: absolute; bottom: 31px; left: 50%; z-index: 3; width: 72%; height: 136px; border: 1px solid #bda363; border-bottom: 0; border-radius: 50% 50% 0 0; background: linear-gradient(180deg,#314c5c 0,#738c8a 70%,#f5edda 71%); box-shadow: 0 -5px 14px #fff3d855; transform: translateX(-50%) translateY(72px) rotateX(34deg) scaleY(.2); transform-origin: bottom center; transition: transform 1s cubic-bezier(.16,.78,.2,1) 1.1s; }
+    .gift-scene.is-open .popup-diorama { transform: translateX(-50%) translateY(0) rotateX(0) scaleY(1); }
+    .popup-moon { position: absolute; top: 14px; right: 22%; color: #ffe8a5; font-size: 17px; text-shadow: 0 0 10px #fff1c7; }
+    .popup-tree { position: absolute; bottom: 27px; width: 43px; height: 75px; background: linear-gradient(135deg,#5c8764,#244a3c); clip-path: polygon(50% 0,100% 100%,0 100%); filter: drop-shadow(0 3px 2px #102b2740); }
+    .popup-tree::after { position: absolute; right: 0; bottom: 0; left: 0; height: 34%; border-top: 2px solid #fff7df; background: #d5e0d2; content: ""; clip-path: polygon(0 0,50% 28%,100% 0,100% 100%,0 100%); }
+    .popup-tree--left { left: 13%; height: 84px; }
+    .popup-tree--right { right: 13%; width: 35px; height: 66px; background: linear-gradient(135deg,#72916b,#315545); }
+    .popup-house { position: absolute; bottom: 26px; left: 50%; width: 83px; height: 64px; border: 1px solid #7b493a; border-radius: 4px 4px 0 0; background: linear-gradient(90deg,#b64f44,#d16a52 50%,#a74640); box-shadow: 0 4px 7px #172c2b66; transform: translateX(-50%); }
+    .popup-house::before { position: absolute; top: -29px; left: -8px; width: 98px; height: 35px; border: 1px solid #e7d8b7; border-bottom: 0; border-radius: 50% 50% 0 0; background: linear-gradient(180deg,#fff8e5,#e7d7b7); content: ""; clip-path: polygon(0 100%,12% 32%,26% 44%,50% 0,76% 43%,90% 26%,100% 100%); }
+    .popup-house-window { position: absolute; top: 12px; left: 12px; width: 15px; height: 16px; border: 2px solid #f0d38b; background: #f5d995; box-shadow: 0 0 8px #ffdf92; }
+    .popup-house-door { position: absolute; right: 12px; bottom: 0; width: 18px; height: 36px; border: 1px solid #f0d38b; border-bottom: 0; border-radius: 9px 9px 0 0; background: #683b37; }
+    .popup-snowbank { position: absolute; right: 3%; bottom: 10px; left: 3%; height: 27px; border: 1px solid #fff8e4; border-radius: 50% 50% 0 0; background: linear-gradient(180deg,#fffdf0,#e5e7d7); box-shadow: 0 -3px 8px #fff8e477; }
+    .popup-book-seam { position: absolute; right: 9%; bottom: 10px; left: 9%; z-index: 4; height: 9px; border: 1px solid #c6ad6b; border-top-color: #fff8df; border-radius: 0 0 50% 50%; background: linear-gradient(90deg,#d1bb7f,#fff7dc 50%,#c6ad6b); box-shadow: 0 7px 8px #162c2855; }
+    .gift-scene.is-open.is-opening .closed-gift { opacity: 1; animation: box-pop-away 1.85s cubic-bezier(.16,.72,.2,1) both; transition: none; }
+    .gift-scene.is-opening .closed-cube { animation: none; }
+    .gift-scene.is-opening .closed-ribbon-v, .gift-scene.is-opening .closed-ribbon-h { opacity: 0; }
+    .gift-scene.is-opening .closed-ribbon-v { transform: translateZ(26px) translateY(-105px) rotate(17deg); transition: transform .7s cubic-bezier(.2,.75,.2,1) .2s, opacity .5s ease .25s; }
+    .gift-scene.is-opening .closed-ribbon-h { transform: translateZ(27px) translateX(95px) rotate(10deg); transition: transform .7s cubic-bezier(.2,.75,.2,1) .28s, opacity .5s ease .3s; }
+    @keyframes box-pop-away { 0% { opacity: 1; transform: translate(-50%,-50%) translateY(0) scale(1) rotateZ(0); } 22% { opacity: 1; transform: translate(-50%,-50%) translateY(-18px) scale(1.04) rotateZ(-2deg); } 62% { opacity: .96; transform: translate(-50%,-50%) translateY(-35px) scale(.84) rotateZ(2deg); } 100% { opacity: .35; transform: translate(-50%,-50%) translateY(-65px) scale(.58) rotateZ(-3deg); } }
+    .gift-scene.is-open[data-progress="0"] .inner-item { pointer-events: auto; transition: opacity .45s ease 1.43s, transform .8s cubic-bezier(.16,.76,.2,1) 1.34s, visibility .01s linear 1.43s; }
+    @media (max-width: 620px) {
+      .popup-card { width: calc(100% - 28px); height: 228px; }
+      .popup-back-page { height: 158px; }
+      .popup-page { height: 140px; }
+      .popup-diorama { bottom: 28px; width: 74%; height: 124px; }
+      .popup-tree--left { left: 8%; }
+      .popup-tree--right { right: 8%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .popup-card, .popup-back-page, .popup-page, .popup-diorama, .closed-ribbon-v, .closed-ribbon-h { transition-duration: .01ms !important; transition-delay: 0s !important; }
+      .gift-scene.is-open.is-opening .closed-gift { animation-duration: .01ms; }
+    }
     @media (max-width: 620px) {
       .gift-scene {
         background-image: linear-gradient(180deg, rgba(39,62,48,.01), rgba(35,60,46,.1)), url("./storybook-post-office-mobile.jpg");
@@ -467,6 +511,21 @@
             <div class="explosion-panel explosion-panel--south"><span>✧</span></div>
             <div class="explosion-panel explosion-panel--west"><span>✦</span></div>
             <div class="explosion-center"></div>
+          </div>
+          <div class="popup-card">
+            <div class="popup-spread">
+              <div class="popup-back-page"></div>
+              <div class="popup-page popup-page--left"></div>
+              <div class="popup-page popup-page--right"></div>
+              <div class="popup-diorama">
+                <span class="popup-moon">✧</span>
+                <span class="popup-tree popup-tree--left"></span>
+                <span class="popup-tree popup-tree--right"></span>
+                <div class="popup-house"><span class="popup-house-window"></span><span class="popup-house-door"></span></div>
+                <div class="popup-snowbank"></div>
+              </div>
+              <div class="popup-book-seam"></div>
+            </div>
           </div>
           <div class="closed-gift">
             <div class="closed-cube">
@@ -510,7 +569,7 @@
         toLabel: "Gửi tới", fromLabel: "Từ", toPlaceholder: "Tên người nhận", fromPlaceholder: "Tên của bạn", modeLabel: "Chọn giọng điệu", closeMode: "Người thân", friendsMode: "Bạn bè", acquaintanceMode: "Người quen",
         modeNote: { close: "Ấm áp và tình cảm, không cần ảnh hay kỷ niệm riêng.", friends: "Vui vẻ, nhẹ nhàng; không cần phải quá thân.", acquaintance: "Lịch sự, thân thiện, hợp gửi đồng nghiệp hoặc người quen." }, modelLoading: "Đang chuẩn bị hộp quà 3D…", modelError: "Chạm để mở thiệp; mô hình 3D không tải được.",
         journeyKicker: "một câu chuyện được gói thành quà", journeyTitle: "Bưu điện mùa tuyết", mapStamp: "mở từng lớp một", legendCurrent: "Lớp đang mở", legendDone: "Đã mở", legendLocked: "Còn bọc", progress: n => `${n} / 5 lớp quà`,
-        stops: ["Lá thư", "Món ngọt", "Trò chơi", "Điều ước", "Lời chúc cuối"], stopOpen: "Mở lớp", stopDone: "Đã mở", stopLocked: "Còn bọc", layerReady: "MỞ LỚP QUÀ", layerDone: "ĐÃ MỞ", layerLocked: "CÒN BỌC", boxClosedPrompt: "Chạm vào hộp quà để mở lá thư", boxSmallPrompt: ["", "Chạm hộp nhỏ để tìm món ngọt", "Chạm hộp quà tiếp theo để chơi", "Chạm hộp quà tiếp theo để chọn điều ước", "Chạm món quà cuối để đọc lời chúc"], boxOpenPrompt: "Lá thư đã hé mở — chạm vào thư để đọc", boxOpeningPrompt: "Hộp quà đang mở…", boxFinishedPrompt: "Bạn đã mở hết quà — chúc bạn một mùa Giáng sinh ấm áp", boxClosedLabel: "Chạm vào hộp quà để mở lá thư", boxOpenedLabel: "Chạm vào lá thư bên trong hộp quà", smallBoxLabel: ["", "Chạm hộp nhỏ để tìm món ngọt", "Chạm hộp quà tiếp theo", "Chạm hộp quà tiếp theo", "Chạm món quà cuối cùng"], share: "Sao chép link thiệp", shareLocal: "Đăng trang để tạo link gửi", localNotice: "Đây là file đang mở trên máy bạn. Cần xuất bản trang thì người nhận mới mở được link.", copied: "Đã sao chép link cá nhân hoá!", copyError: "Không sao chép được link. Hãy thử lại trên trang đã xuất bản.", footer: "Một tấm thiệp nhỏ, gửi đi thật xa.", close: "Đóng lá thư", continue: "Mở hộp nhỏ bên trong", finish: "Mở thiệp cuối", finalClose: "Khép lại món quà",
+        stops: ["Lá thư", "Món ngọt", "Trò chơi", "Điều ước", "Lời chúc cuối"], stopOpen: "Mở lớp", stopDone: "Đã mở", stopLocked: "Còn bọc", layerReady: "MỞ LỚP QUÀ", layerDone: "ĐÃ MỞ", layerLocked: "CÒN BỌC", boxClosedPrompt: "Chạm vào hộp quà để mở lá thư", boxSmallPrompt: ["", "Chạm hộp nhỏ để tìm món ngọt", "Chạm hộp quà tiếp theo để chơi", "Chạm hộp quà tiếp theo để chọn điều ước", "Chạm món quà cuối để đọc lời chúc"], boxOpenPrompt: "Lá thư đã hé mở — chạm vào thư để đọc", boxOpeningPrompt: "Thiệp pop-up đang từ từ mở…", boxFinishedPrompt: "Bạn đã mở hết quà — chúc bạn một mùa Giáng sinh ấm áp", boxClosedLabel: "Chạm vào hộp quà để mở lá thư", boxOpenedLabel: "Chạm vào lá thư bên trong hộp quà", smallBoxLabel: ["", "Chạm hộp nhỏ để tìm món ngọt", "Chạm hộp quà tiếp theo", "Chạm hộp quà tiếp theo", "Chạm món quà cuối cùng"], share: "Sao chép link thiệp", shareLocal: "Đăng trang để tạo link gửi", localNotice: "Đây là file đang mở trên máy bạn. Cần xuất bản trang thì người nhận mới mở được link.", copied: "Đã sao chép link cá nhân hoá!", copyError: "Không sao chép được link. Hãy thử lại trên trang đã xuất bản.", footer: "Một tấm thiệp nhỏ, gửi đi thật xa.", close: "Đóng lá thư", continue: "Mở hộp nhỏ bên trong", finish: "Mở thiệp cuối", finalClose: "Khép lại món quà",
         step: n => `Lớp ${n} trên 5`, start: "Mở hộp nhỏ bên trong", matched: n => `Đã tìm được ${n} / 3 cặp`, allMatched: "Tìm thấy hết rồi! Lớp quà tiếp theo đang chờ.", chooseFirst: "Chọn một món nhỏ để tiếp tục nhé.", choiceSaved: "Đã chọn — món quà nhỏ đang chờ bạn.", wishSaved: "Điều ước đã được gửi lên trời sao.", stampInstruction: "Lật các con tem mùa đông và tìm đủ ba cặp giống nhau.", starInstruction: "Nối ba ngôi sao theo thứ tự để gửi một điều ước lên trời.", starHint: n => `Hãy chạm vào ngôi sao thứ ${n}.`, starWrong: "Chòm sao này đang chờ theo thứ tự khác — thử ngôi sao sáng kế tiếp nhé.", starsComplete: "Chòm sao đã sáng lên. Chọn một điều ước để gửi đi.", starLabel: n => `Ngôi sao thứ ${n}`, finalHint: "Bạn có thể chụp màn hình tấm thiệp này để lưu lại.", fromPrefix: "Thân gửi từ"
       },
       en: {
@@ -518,7 +577,7 @@
         toLabel: "To", fromLabel: "From", toPlaceholder: "Recipient's name", fromPlaceholder: "Your name", modeLabel: "Choose the tone", closeMode: "Loved ones", friendsMode: "Friends", acquaintanceMode: "Acquaintances",
         modeNote: { close: "Warm and heartfelt, with no photos or private memories needed.", friends: "Playful and easygoing; it works even when you are not very close.", acquaintance: "Polite and friendly, suitable for a colleague or acquaintance." }, modelLoading: "Preparing the 3D gift box…", modelError: "Tap to open the card; the 3D model could not load.",
         journeyKicker: "a little story, wrapped as a gift", journeyTitle: "The winter post office", mapStamp: "unwrap one layer at a time", legendCurrent: "Ready to open", legendDone: "Opened", legendLocked: "Still wrapped", progress: n => `${n} / 5 layers`,
-        stops: ["A letter", "A sweet", "A tiny game", "A wish", "One last note"], stopOpen: "Open this", stopDone: "Opened", stopLocked: "Still wrapped", layerReady: "OPEN THIS LAYER", layerDone: "OPENED", layerLocked: "STILL WRAPPED", boxClosedPrompt: "Tap the gift box to open your letter", boxSmallPrompt: ["", "Tap the little box to find a sweet", "Tap the next gift to play a tiny game", "Tap the next gift to choose a wish", "Tap the last gift to read your note"], boxOpenPrompt: "The letter is waiting — tap it to read", boxOpeningPrompt: "Opening your little gift…", boxFinishedPrompt: "You found every gift — wishing you a warm Christmas", boxClosedLabel: "Tap the gift box to open your letter", boxOpenedLabel: "Tap the letter inside the gift", smallBoxLabel: ["", "Tap the little box to find a sweet", "Tap the next gift", "Tap the next gift", "Tap the final little gift"], share: "Copy card link", shareLocal: "Publish page to make a link", localNotice: "This file is open only on your device. Publish the page so the recipient can open its link.", copied: "Personalized card link copied!", copyError: "Could not copy the link. Try again on the published page.", footer: "A little card, sent a long way.", close: "Close this note", continue: "Open the little box inside", finish: "Open the final card", finalClose: "Close the last gift",
+        stops: ["A letter", "A sweet", "A tiny game", "A wish", "One last note"], stopOpen: "Open this", stopDone: "Opened", stopLocked: "Still wrapped", layerReady: "OPEN THIS LAYER", layerDone: "OPENED", layerLocked: "STILL WRAPPED", boxClosedPrompt: "Tap the gift box to open your letter", boxSmallPrompt: ["", "Tap the little box to find a sweet", "Tap the next gift to play a tiny game", "Tap the next gift to choose a wish", "Tap the last gift to read your note"], boxOpenPrompt: "The letter is waiting — tap it to read", boxOpeningPrompt: "Your pop-up card is unfolding…", boxFinishedPrompt: "You found every gift — wishing you a warm Christmas", boxClosedLabel: "Tap the gift box to open your letter", boxOpenedLabel: "Tap the letter inside the gift", smallBoxLabel: ["", "Tap the little box to find a sweet", "Tap the next gift", "Tap the next gift", "Tap the final little gift"], share: "Copy card link", shareLocal: "Publish page to make a link", localNotice: "This file is open only on your device. Publish the page so the recipient can open its link.", copied: "Personalized card link copied!", copyError: "Could not copy the link. Try again on the published page.", footer: "A little card, sent a long way.", close: "Close this note", continue: "Open the little box inside", finish: "Open the final card", finalClose: "Close the last gift",
         step: n => `Layer ${n} of 5`, start: "Open the little box inside", matched: n => `Pairs found: ${n} / 3`, allMatched: "You found them all! The next gift is waiting.", chooseFirst: "Choose one little treat to continue.", choiceSaved: "Picked! A little surprise is waiting.", wishSaved: "Your wish has been sent to the stars.", stampInstruction: "Turn over the winter postage stamps and find all three matching pairs.", starInstruction: "Connect three stars in order to send a wish into the night sky.", starHint: n => `Tap star ${n}.`, starWrong: "This constellation has another order — look for the next glowing star.", starsComplete: "The constellation is shining. Choose a wish to send.", starLabel: n => `Star ${n}`, finalHint: "Save this card with a screenshot if you like.", fromPrefix: "A little note from"
       }
     };
@@ -653,18 +712,16 @@
       if (state.boxOpened || state.progress >= 5) return;
       state.boxOpened = true;
       giftScene.classList.add("is-open");
+      giftScene.classList.add("is-opening");
       giftTrigger.disabled = true;
       giftTrigger.setAttribute("aria-expanded", "true");
       window.dispatchEvent(new CustomEvent("snowpost:gift-open"));
-      if (state.progress > 0) {
-        giftScene.classList.add("is-opening");
-        window.setTimeout(() => {
-          giftScene.classList.remove("is-opening");
-          openStop(state.progress);
-        }, 680);
-      }
       renderPackage();
       updateBoxPrompt();
+      window.setTimeout(() => {
+        giftScene.classList.remove("is-opening");
+        if (state.progress > 0) openStop(state.progress);
+      }, 2100);
     }
     function setFeedback(message) { stageFeedback.textContent = message || ""; }
     function setNext(label, enabled, action) {
