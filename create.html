@@ -46,6 +46,8 @@
     .remove { min-height:38px; padding:0 10px; border:0; background:transparent; color:#8d5349; font-size:11px; font-weight:750; cursor:pointer; }
     .primary { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:0 19px; border:0; border-radius:999px; background:var(--green-dark); color:#fff; font-size:12px; font-weight:850; cursor:pointer; box-shadow:0 6px 15px #173d3225; }
     .secondary { min-height:40px; padding:0 13px; border:1px solid #d7e0d8; border-radius:10px; background:#fff; color:var(--green); font-size:11px; font-weight:800; cursor:pointer; }
+    .secondary:disabled { opacity:.55; cursor:not-allowed; }
+    .secondary-link { display:inline-flex; min-height:40px; align-items:center; justify-content:center; padding:0 13px; border:1px solid #d7e0d8; border-radius:10px; background:#fff; color:var(--green); font-size:11px; font-weight:800; text-decoration:none; }
     .actions { display:flex; gap:9px; flex-wrap:wrap; }
     .output { display:grid; grid-template-columns:1fr auto; gap:9px; align-items:start; }
     .output textarea { min-height:77px; overflow-wrap:anywhere; font-size:11px; }
@@ -102,8 +104,11 @@
         <label class="upload">Chọn ảnh<input id="photo" type="file" accept="image/*"></label>
         <button class="remove" id="remove-photo" type="button" hidden>Xoá ảnh</button>
       </div>
-      <div style="margin-top:14px"><label for="photo-url">Hoặc dán link ảnh công khai (gọn hơn khi gửi Messenger)</label><input id="photo-url" type="url" inputmode="url" autocomplete="url" placeholder="https://.../anh.jpg"><p class="help">Dùng link HTTPS mở trực tiếp được ảnh. Ảnh cần được lưu ở một dịch vụ bên ngoài; ai mở được link ảnh đều có thể xem ảnh.</p></div>
-      <p class="help" id="image-help">Ảnh bạn chọn từ máy sẽ được thu nhỏ còn tối đa 280 px rồi gói vào link. Messenger có thể vẫn chặn link dài; link ảnh công khai ở trên giúp giữ URL thiệp ngắn hơn.</p>
+      <div style="margin-top:14px" class="field"><label for="photo-quality">Mức nén ảnh trước khi tải lên</label><select id="photo-quality"><option value="light">Nhẹ · tối đa 360 px</option><option value="balanced" selected>Cân bằng · tối đa 640 px</option><option value="clear">Nét hơn · tối đa 960 px</option></select><p class="help">Ảnh được nén ngay trên thiết bị. Chọn mức nhẹ để gửi nhanh hơn, hoặc mức nét hơn nếu cần giữ chi tiết.</p></div>
+      <div class="actions" style="margin-top:10px"><button class="secondary" id="download-compressed" type="button" disabled>Tải ảnh đã nén</button><a class="secondary-link" href="https://github.com/daoductu112/snowpost-christmas-card/upload/main" target="_blank" rel="noopener">Mở trang upload GitHub ↗</a><button class="secondary" id="copy-raw-url" type="button" disabled>Sao chép Raw URL</button></div>
+      <p class="help">Upload ảnh đã tải xuống vào thư mục gốc của repo rồi commit lên nhánh main. Sau đó dán Raw URL vào ô bên dưới. Repo công khai nên ai có URL ảnh đều có thể xem.</p>
+      <div style="margin-top:14px"><label for="photo-url">Raw URL ảnh sau khi upload</label><input id="photo-url" type="url" inputmode="url" autocomplete="url" placeholder="https://raw.githubusercontent.com/.../anh.jpg"><p class="help">Nút “Sao chép Raw URL” tạo sẵn đường dẫn theo tên file đã tải xuống; chỉ dùng link đó sau khi commit file lên GitHub.</p></div>
+      <p class="help" id="image-help">Chọn ảnh và mức nén, tải file đã nén xuống, upload file lên GitHub rồi dán Raw URL để tạo link thiệp gọn.</p>
     </section>
 
     <section class="panel" aria-labelledby="link-title">
@@ -111,7 +116,7 @@
       <div class="actions"><button class="primary" type="button" id="make-link">Tạo link có ảnh</button><button class="secondary" type="button" id="make-text-link">Tạo link nhẹ không ảnh</button></div>
       <div class="output" style="margin-top:12px"><textarea id="gift-link" aria-label="Link thiệp" readonly placeholder="Link thiệp sẽ hiện ở đây"></textarea><button class="secondary" type="button" id="copy-button" disabled>Sao chép link</button></div>
       <p class="status" id="status" aria-live="polite"></p>
-      <p class="fineprint">Ảnh chọn từ máy được nhúng vào URL nên link có thể dài và bị Messenger chặn. Dán link ảnh HTTPS công khai để URL thiệp gọn hơn mà ảnh vẫn hiện bên trong. Link nhẹ không ảnh chỉ dùng khi bạn gửi ảnh riêng trong chat.</p>
+      <p class="fineprint">Để gửi qua Messenger, hãy dùng ảnh đã upload lên GitHub và dán Raw URL. Ảnh chọn từ máy nhưng chưa upload sẽ bị nhúng vào URL thiệp, nên link có thể dài và bị chặn. Link nhẹ không ảnh chỉ dùng khi bạn gửi ảnh riêng trong chat.</p>
     </section>
   </main>
   <script src="./card-copy.js"></script>
@@ -124,8 +129,20 @@
     const hostedImageInput = document.getElementById("photo-url");
     const imagePreview = document.getElementById("image-preview");
     const status = document.getElementById("status");
+    const photoQualityInput = document.getElementById("photo-quality");
+    const downloadPhotoButton = document.getElementById("download-compressed");
+    const copyRawUrlButton = document.getElementById("copy-raw-url");
+    const photoProfiles = {
+      light: { maxSide: 360, quality: 0.56 },
+      balanced: { maxSide: 640, quality: 0.72 },
+      clear: { maxSide: 960, quality: 0.84 }
+    };
     let attachedImage = "";
     let attachedImageType = "none";
+    let localPhotoFile = null;
+    let compressedPhotoBlob = null;
+    let compressedPhotoName = "";
+    let photoWorkId = 0;
 
     function fillSuggestedCopy() {
       const copy = window.SNOWPOST_STORIES[modeInput.value][langInput.value];
@@ -154,9 +171,84 @@
       help.textContent = type === "hosted" && source
         ? "Đã chọn link ảnh công khai. Link thiệp chỉ chứa địa chỉ ảnh nên ngắn hơn."
         : source
-          ? `Ảnh đã thu nhỏ (${Math.ceil(source.length / 1024)} KB trước khi gói vào link); Messenger có thể vẫn chặn URL dài.`
-          : "Ảnh bạn chọn từ máy sẽ được thu nhỏ còn tối đa 280 px rồi gói vào link. Messenger có thể vẫn chặn link dài; link ảnh công khai ở trên giúp giữ URL thiệp ngắn hơn.";
+          ? `Ảnh đã nén theo mức ${photoQualityInput.options[photoQualityInput.selectedIndex].text.split(" ·")[0].toLowerCase()}; bản nhúng khoảng ${Math.ceil(source.length / 1024)} KB. Dùng Raw URL công khai để link gửi ngắn hơn.`
+          : "Chọn ảnh để nén trên thiết bị. Bạn có thể tải ảnh nén về, upload lên GitHub rồi dán Raw URL để link thiệp gọn hơn.";
     }
+
+    function makePhotoFilename() {
+      return `snowpost-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+    }
+
+    function compressPhoto(file) {
+      const workId = ++photoWorkId;
+      const profile = photoProfiles[photoQualityInput.value] || photoProfiles.balanced;
+      const reader = new FileReader();
+      status.textContent = "Đang nén ảnh trên thiết bị…";
+      downloadPhotoButton.disabled = true;
+      copyRawUrlButton.disabled = true;
+      reader.onerror = () => { if (workId === photoWorkId) status.textContent = "Không đọc được ảnh. Hãy thử một tệp ảnh khác."; };
+      reader.onload = () => {
+        const source = new Image();
+        source.onerror = () => { if (workId === photoWorkId) status.textContent = "Không mở được ảnh. Hãy thử một tệp ảnh khác."; };
+        source.onload = () => {
+          if (workId !== photoWorkId) return;
+          const scale = Math.min(1, profile.maxSide / Math.max(source.naturalWidth, source.naturalHeight));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(source.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(source.naturalHeight * scale));
+          const context = canvas.getContext("2d", { alpha: false });
+          context.fillStyle = "#fff";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(source, 0, 0, canvas.width, canvas.height);
+          const embedded = canvas.toDataURL("image/jpeg", profile.quality);
+          canvas.toBlob(blob => {
+            if (workId !== photoWorkId) return;
+            if (!blob) { status.textContent = "Không thể nén ảnh này. Hãy thử chọn ảnh khác."; return; }
+            compressedPhotoBlob = blob;
+            compressedPhotoName = compressedPhotoName || makePhotoFilename();
+            setImage(embedded);
+            downloadPhotoButton.disabled = false;
+            copyRawUrlButton.disabled = false;
+            status.textContent = `Đã nén ảnh ${canvas.width} × ${canvas.height} (${Math.max(1, Math.round(blob.size / 1024))} KB). Tải ảnh xuống rồi upload lên GitHub.`;
+          }, "image/jpeg", profile.quality);
+        };
+        source.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    downloadPhotoButton.addEventListener("click", () => {
+      if (!compressedPhotoBlob) return;
+      const objectUrl = URL.createObjectURL(compressedPhotoBlob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = compressedPhotoName || "snowpost-photo.jpg";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      status.textContent = "Đã tải ảnh nén xuống. Tiếp theo upload file lên GitHub và commit.";
+    });
+
+    copyRawUrlButton.addEventListener("click", async () => {
+      if (!compressedPhotoName) return;
+      const rawUrl = `https://raw.githubusercontent.com/daoductu112/snowpost-christmas-card/main/${encodeURIComponent(compressedPhotoName)}`;
+      hostedImageInput.value = rawUrl;
+      hostedImageInput.dispatchEvent(new Event("input", { bubbles: true }));
+      try {
+        await navigator.clipboard.writeText(rawUrl);
+        status.textContent = "Đã sao chép Raw URL và dán vào ô ảnh. Link sẽ hoạt động sau khi bạn upload file và commit trên GitHub.";
+      } catch {
+        hostedImageInput.focus();
+        hostedImageInput.select();
+        status.textContent = "Raw URL đã được điền và chọn. Link sẽ hoạt động sau khi upload file và commit trên GitHub.";
+      }
+    });
+
+    photoQualityInput.addEventListener("change", () => {
+      if (localPhotoFile) compressPhoto(localPhotoFile);
+    });
+
     hostedImageInput.addEventListener("input", () => {
       const value = hostedImageInput.value.trim();
       if (!value) { if (attachedImageType === "hosted") setImage(""); return; }
@@ -177,27 +269,24 @@
       const file = imageInput.files?.[0];
       if (!file) return;
       if (!file.type.startsWith("image/")) { status.textContent = "Tệp này không phải ảnh. Hãy chọn một ảnh khác."; return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const source = new Image();
-        source.onload = () => {
-          const scale = Math.min(1, 280 / Math.max(source.naturalWidth, source.naturalHeight));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(source.naturalWidth * scale));
-          canvas.height = Math.max(1, Math.round(source.naturalHeight * scale));
-          const context = canvas.getContext("2d", { alpha: false });
-          context.fillStyle = "#fff"; context.fillRect(0, 0, canvas.width, canvas.height);
-          context.drawImage(source, 0, 0, canvas.width, canvas.height);
-          hostedImageInput.value = "";
-          setImage(canvas.toDataURL("image/jpeg", 0.45));
-          status.textContent = "Đã thêm ảnh vào bản nháp thiệp.";
-        };
-        source.onerror = () => { status.textContent = "Không đọc được ảnh. Hãy thử một tệp ảnh khác."; };
-        source.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+      hostedImageInput.value = "";
+      localPhotoFile = file;
+      compressedPhotoBlob = null;
+      compressedPhotoName = makePhotoFilename();
+      compressPhoto(file);
     });
-    document.getElementById("remove-photo").addEventListener("click", () => { imageInput.value = ""; hostedImageInput.value = ""; setImage(""); });
+    document.getElementById("remove-photo").addEventListener("click", () => {
+      photoWorkId++;
+      imageInput.value = "";
+      hostedImageInput.value = "";
+      localPhotoFile = null;
+      compressedPhotoBlob = null;
+      compressedPhotoName = "";
+      downloadPhotoButton.disabled = true;
+      copyRawUrlButton.disabled = true;
+      setImage("");
+      status.textContent = "Đã xoá ảnh khỏi bản nháp.";
+    });
     document.getElementById("load-copy").addEventListener("click", () => { fillSuggestedCopy(); status.textContent = "Đã nạp lại lời mẫu theo lựa chọn hiện tại."; });
     function createGiftLink(includeImage) {
       if (includeImage && attachedImageType === "hosted") {
